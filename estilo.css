@@ -244,7 +244,7 @@ a { color: inherit; text-decoration: none; }
 .bio { font-size: var(--t-about); width: 24.4%; margin-left: var(--c4); rotate: -.55deg; transform-origin: 0 0; }
 
 /* ---------- contact ---------- */
-#pagina-contact { position: relative; height: 100svh; min-height: 460px; font: 400 var(--t-menu)/1.35 var(--palo); background: radial-gradient(circle min(17.9vw, 32svh) at 50% 57.8%, #d9d9d9, #fff); }
+#pagina-contact { position: relative; height: 100svh; min-height: 460px; font: 400 var(--t-menu)/1.35 var(--palo); --degrade: #d9d9d9 20%, #e0e0e0 29%, #e9e9e9 41%, #f0f0f0 53%, #f6f6f6 65%, #fafafa 76%, #fdfdfd 88%, #fff; /* centro lleno y borde suave */ background: radial-gradient(circle min(19.9vw, 36svh) at 50% 57.8%, var(--degrade)); }
 #pagina-contact p { position: absolute; width: 100%; }
 #pagina-contact a { position: absolute; }
 .gmail { top: 43.4%; padding-left: 4.35vw; }
@@ -334,7 +334,7 @@ body[data-pagina="shop"] .pie p { position: static; margin-left: var(--c7); padd
   .bio { width: 100%; margin: 32px 0 0; }
   body[data-pagina="about"] .pie p { margin-left: 0; padding-top: 64px; }
 
-  #pagina-contact { background: radial-gradient(circle 38vw at 60% 62%, #d9d9d9, #fff); }
+  #pagina-contact { background: radial-gradient(circle 40vw at 60% 62%, var(--degrade)); }
   #pagina-contact p { padding-left: var(--columna-x); }
   #pagina-contact a { position: static; display: block; }
 }
