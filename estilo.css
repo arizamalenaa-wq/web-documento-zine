@@ -11,7 +11,7 @@
   --t-intro: clamp(13px, .9vw, 16.5px); /* textos anchos, de 5 columnas */
   --t-about: clamp(11px, .74vw, 14px);
   --t-texto: clamp(12.5px, .92vw, 17px);
-  --t-columna: calc(var(--t-texto) + 1.5pt); /* textos del medio y subtítulos */
+  --t-columna: calc(var(--t-texto) + .8px); /* textos del medio y subtítulos */
   --t-libro: clamp(10.5px, .85vw, 16px);
 
   /* colores */
@@ -95,6 +95,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- zine: piezas que se repiten ---------- */
 .intro, .columna, .nota, .bio { font-weight: 300; color: var(--lectura); }
 .nota { font-size: var(--t-columna); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.titulo, .apertura h1 { font-size: calc(var(--t-texto) * .9); }
 .titulo { font-style: normal; color: var(--gris-texto); }
 /* centrado en las columnas 1 a 5: puede pasar por debajo del menú */
 .intro { width: 65.4%; margin: 4.5vw 0 4.8vw 3.09%; font-size: var(--t-intro); }
@@ -123,7 +124,7 @@ a { color: inherit; text-decoration: none; }
 .hoja:nth-child(odd) { grid-area: 1 / 1; padding: 3vw 3.4vw 2.9vw 7.6vw; }
 .hoja:nth-child(4) { padding-left: 5.7vw; }
 .hoja:not(.a-la-vista) { visibility: hidden; }
-.hoja .titulo { margin: 0 0 4vw .6vw; font-size: 1.1em; }
+.hoja .titulo { margin: 0 0 4vw .6vw; font-size: 1em; }
 .pregunta { margin: 0 0 9.5vw; /* ocupa el ancho de su página: nunca la cruza */ text-wrap: balance; font-style: normal; font-size: 1.05em; color: var(--celeste); transform: rotate(-11.5deg); }
 .pasar { display: flex; justify-content: space-between; margin-top: 1vw; }
 
