@@ -2,14 +2,14 @@ const paginas = ['home', 'shop', 'work', 'about', 'contact'];
 const gris = document.querySelector('.gris');
 const zine = document.querySelector('.zine');
 const partes = [...document.querySelectorAll('.zine [data-note]')];
-const fotos = [...document.querySelectorAll('.zine img:not([data-clara])')];
+const fotos = [...document.querySelectorAll('.zine img:not([data-clara]), .proyecto img')];
 const entrevistas = document.querySelector('.entrevistas');
 const datos = document.querySelector('.datos');
 const datoTipo = document.getElementById('dato-tipo');
 const datoSection = document.getElementById('dato-section');
 const datoNote = document.getElementById('dato-note');
 const marca = document.querySelector('.marca');
-const textosFijos = document.querySelectorAll('.marca, .datos dt, .datos dd');
+const textosFijos = document.querySelectorAll('.marca, .datos dt, .datos dd, .menu a, .trabajos a');
 
 const movimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 const RECORRIDO = .85, DEMORA = .35; // en altos del gris, igual que --recorrido y --demora en estilo.css
@@ -19,17 +19,18 @@ let actual = null;
 /* ---------- páginas ----------
    home y zine son la misma: "zine" sube el gris y "documento" lo vuelve a bajar */
 function abrir() {
-  const destino = location.hash.slice(1);
+  const [destino, trabajo] = location.hash.slice(1).split('/'); // #work/andba-archive abre ese trabajo
   const pagina = paginas.includes(destino) ? destino : 'home';
   const mismaPagina = pagina === actual;
   document.body.dataset.pagina = pagina;
+  if (pagina === 'work') abrirTrabajo(trabajo);
 
   for (const p of paginas) document.getElementById('pagina-' + p).hidden = p !== pagina;
 
   if (actual !== null || destino === 'zine') {
     scrollTo({
       top: destino === 'zine' ? Math.ceil(gris.offsetHeight * RECORRIDO) + 1 : 0,
-      behavior: mismaPagina ? movimiento() : 'instant',
+      behavior: mismaPagina && pagina !== 'work' ? movimiento() : 'instant',
     });
   }
   actual = pagina;
@@ -192,6 +193,40 @@ libro.addEventListener('pointerup', e => {
   else if (e.pointerType !== 'mouse' && Math.abs(corrida) > 30) pasarPagina(corrida < 0 ? 1 : -1);
 });
 abrirEn(0);
+
+/* ---------- work: la columna de fotos muestra cada trabajo en grande; el click lo abre ---------- */
+const work = document.getElementById('pagina-work');
+const vista = work.querySelector('.vista');
+
+function abrirTrabajo(cual) {
+  const proyectos = [...work.querySelectorAll('.proyecto')];
+  const abierto = proyectos.find(p => p.id === 'work-' + cual);
+  for (const p of proyectos) p.hidden = p !== abierto;
+  work.classList.toggle('abierto', !!abierto);
+  vista.classList.remove('visible');
+  for (const enlace of work.querySelectorAll('.trabajos a')) {
+    if (abierto && enlace.hash === '#work/' + cual) enlace.setAttribute('aria-current', 'page');
+    else enlace.removeAttribute('aria-current');
+  }
+  const { nombre = '', client = '', date = '', discipline = 'design, art direction, audiovisual' } = abierto?.dataset ?? {};
+  for (const [dato, texto] of Object.entries({ project: nombre, client, date })) poner(document.getElementById('work-' + dato), texto);
+  document.getElementById('work-discipline').replaceChildren(...discipline.split(',').flatMap(d => [d.trim(), document.createElement('br')]));
+}
+
+for (const enlace of work.querySelectorAll('.tira-fotos a')) {
+  const foto = enlace.querySelector('img');
+  const ver = () => {
+    vista.querySelector('img').src = foto.src;
+    vista.style.setProperty('--proporcion', foto.getAttribute('width') / foto.getAttribute('height'));
+    poner(vista.querySelector('figcaption'), enlace.getAttribute('aria-label'));
+    vista.classList.add('visible');
+  };
+  const ocultar = () => vista.classList.remove('visible');
+  enlace.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') ver(); });
+  enlace.addEventListener('pointerleave', ocultar);
+  enlace.addEventListener('focus', () => { if (enlace.matches(':focus-visible')) ver(); });
+  enlace.addEventListener('blur', ocultar);
+}
 
 /* ---------- shop: el lomo abre su producto y corre al de al lado ---------- */
 const lomos = [...document.querySelectorAll('.lomo')];

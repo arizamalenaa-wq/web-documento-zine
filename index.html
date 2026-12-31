@@ -258,8 +258,86 @@
     </div>
   </section>
 
-  <!-- 4. WORK: espera su diseño -->
-  <div class="pagina" id="pagina-work" hidden></div>
+  <!-- 4. WORK. Cada trabajo está tres veces con el mismo nombre: en la lista, en la columna de fotos y en su .proyecto.
+       data-client, data-date y data-discipline van al menú de la derecha (las disciplinas, separadas por coma).
+       Las fotos de img/work son provisorias, sacadas de las capturas del diseño -->
+  <section class="pagina" id="pagina-work" aria-label="Work" hidden>
+    <dl class="datos">
+      <dt>project</dt><dd id="work-project"></dd>
+      <dt>client</dt><dd id="work-client"></dd>
+      <dt>date</dt><dd id="work-date"></dd>
+      <dt>discipline</dt><dd id="work-discipline"></dd>
+    </dl>
+    <nav class="trabajos" aria-label="Trabajos">
+      <a href="#work/andba-visual-identity">andba visual identity</a>
+      <a href="#work/andba-archive">andba archive</a>
+      <a href="#work/andba-campaign-in-movement-drop-1">andba campaign in movement drop 1</a>
+      <a href="#work/andba-campaign-in-movement-drop-2">andba campaign in movement drop 2</a>
+      <a href="#work/andba-campaign-haus-collection">andba campaign haus collection</a>
+      <a href="#work/stylist">stylist</a>
+      <a href="#work/documento-magazine">documento magazine</a>
+      <a href="#work/dema-magazine-xuni">dema magazine xuni</a>
+      <a href="#work/sitcom-art-direction-xuni">sitcom art direction xuni</a>
+    </nav>
+
+    <div class="tira-fotos">
+      <a href="#work/andba-visual-identity" aria-label="andba visual identity"><img src="img/work/bolso.jpg" width="447" height="560" alt="Bolso de cuero negro abierto, con una cámara y papeles adentro"></a>
+      <a href="#work/andba-archive" aria-label="andba archive"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una"></a>
+      <a href="#work/andba-campaign-in-movement-drop-1" aria-label="andba campaign in movement drop 1"><img src="img/work/selfie.jpg" width="144" height="108" alt="Una mujer con anteojos negros y camisa blanca se saca una foto"></a>
+      <a href="#work/andba-campaign-in-movement-drop-2" aria-label="andba campaign in movement drop 2"><img src="img/work/tostada.jpg" width="135" height="151" alt="Una tostada con manteca"></a>
+      <a href="#work/andba-campaign-haus-collection" aria-label="andba campaign haus collection"><img src="img/work/piso.jpg" width="135" height="101" alt="Una persona sentada en el piso junto a un bolso negro"></a>
+      <a href="#work/stylist" aria-label="stylist"><img src="img/work/ventilador.jpg" width="282" height="212" alt="Un ventilador frente a una cama, visto desde la ventana"></a>
+      <a href="#work/documento-magazine" aria-label="documento magazine"><img src="img/work/revista.jpg" width="279" height="203" alt="Revista abierta con dos fotos de mujeres de espaldas"></a>
+      <a href="#work/dema-magazine-xuni" aria-label="dema magazine xuni"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una"></a>
+      <a href="#work/sitcom-art-direction-xuni" aria-label="sitcom art direction xuni"><img src="img/work/selfie.jpg" width="144" height="108" alt="Una mujer con anteojos negros y camisa blanca se saca una foto"></a>
+    </div>
+    <figure class="vista" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
+
+    <article class="proyecto" id="work-andba-visual-identity" data-nombre="andba visual identity" data-client="andba" data-date="" data-discipline="design, art direction, audiovisual" hidden>
+      <div class="portada"><img src="img/work/bolso.jpg" width="447" height="560" alt="Bolso de cuero negro abierto, con una cámara y papeles adentro" loading="lazy"><p>descripción breve del proyecto</p></div>
+      <div class="mas"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una" loading="lazy"><img src="img/work/revista.jpg" width="279" height="203" alt="Revista abierta con dos fotos de mujeres de espaldas" loading="lazy"><img src="img/work/ventilador.jpg" width="282" height="212" alt="Un ventilador frente a una cama, visto desde la ventana" loading="lazy"></div>
+    </article>
+
+    <article class="proyecto" id="work-andba-archive" data-nombre="andba archive" data-client="andba" data-date="" data-discipline="design, art direction, audiovisual" hidden>
+      <div class="portada"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una" loading="lazy"><p>descripción breve del proyecto</p></div>
+      <div class="mas"><img src="img/work/bolso.jpg" width="447" height="560" alt="Bolso de cuero negro abierto, con una cámara y papeles adentro" loading="lazy"><img src="img/work/revista.jpg" width="279" height="203" alt="Revista abierta con dos fotos de mujeres de espaldas" loading="lazy"><img src="img/work/ventilador.jpg" width="282" height="212" alt="Un ventilador frente a una cama, visto desde la ventana" loading="lazy"></div>
+    </article>
+
+    <article class="proyecto" id="work-andba-campaign-in-movement-drop-1" data-nombre="andba campaign in movement drop 1" data-client="andba" data-date="" data-discipline="design, art direction, audiovisual" hidden>
+      <div class="portada"><img src="img/work/selfie.jpg" width="144" height="108" alt="Una mujer con anteojos negros y camisa blanca se saca una foto" loading="lazy"><p>descripción breve del proyecto</p></div>
+      <div class="mas"><img src="img/work/bolso.jpg" width="447" height="560" alt="Bolso de cuero negro abierto, con una cámara y papeles adentro" loading="lazy"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una" loading="lazy"><img src="img/work/revista.jpg" width="279" height="203" alt="Revista abierta con dos fotos de mujeres de espaldas" loading="lazy"></div>
+    </article>
+
+    <article class="proyecto" id="work-andba-campaign-in-movement-drop-2" data-nombre="andba campaign in movement drop 2" data-client="andba" data-date="" data-discipline="design, art direction, audiovisual" hidden>
+      <div class="portada"><img src="img/work/tostada.jpg" width="135" height="151" alt="Una tostada con manteca" loading="lazy"><p>descripción breve del proyecto</p></div>
+      <div class="mas"><img src="img/work/bolso.jpg" width="447" height="560" alt="Bolso de cuero negro abierto, con una cámara y papeles adentro" loading="lazy"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una" loading="lazy"><img src="img/work/revista.jpg" width="279" height="203" alt="Revista abierta con dos fotos de mujeres de espaldas" loading="lazy"></div>
+    </article>
+
+    <article class="proyecto" id="work-andba-campaign-haus-collection" data-nombre="andba campaign haus collection" data-client="andba" data-date="" data-discipline="design, art direction, audiovisual" hidden>
+      <div class="portada"><img src="img/work/piso.jpg" width="135" height="101" alt="Una persona sentada en el piso junto a un bolso negro" loading="lazy"><p>descripción breve del proyecto</p></div>
+      <div class="mas"><img src="img/work/bolso.jpg" width="447" height="560" alt="Bolso de cuero negro abierto, con una cámara y papeles adentro" loading="lazy"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una" loading="lazy"><img src="img/work/revista.jpg" width="279" height="203" alt="Revista abierta con dos fotos de mujeres de espaldas" loading="lazy"></div>
+    </article>
+
+    <article class="proyecto" id="work-stylist" data-nombre="stylist" data-client="" data-date="" data-discipline="design, art direction, audiovisual" hidden>
+      <div class="portada"><img src="img/work/ventilador.jpg" width="282" height="212" alt="Un ventilador frente a una cama, visto desde la ventana" loading="lazy"><p>descripción breve del proyecto</p></div>
+      <div class="mas"><img src="img/work/bolso.jpg" width="447" height="560" alt="Bolso de cuero negro abierto, con una cámara y papeles adentro" loading="lazy"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una" loading="lazy"><img src="img/work/revista.jpg" width="279" height="203" alt="Revista abierta con dos fotos de mujeres de espaldas" loading="lazy"></div>
+    </article>
+
+    <article class="proyecto" id="work-documento-magazine" data-nombre="documento magazine" data-client="" data-date="" data-discipline="design, art direction, audiovisual" hidden>
+      <div class="portada"><img src="img/work/revista.jpg" width="279" height="203" alt="Revista abierta con dos fotos de mujeres de espaldas" loading="lazy"><p>descripción breve del proyecto</p></div>
+      <div class="mas"><img src="img/work/bolso.jpg" width="447" height="560" alt="Bolso de cuero negro abierto, con una cámara y papeles adentro" loading="lazy"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una" loading="lazy"><img src="img/work/ventilador.jpg" width="282" height="212" alt="Un ventilador frente a una cama, visto desde la ventana" loading="lazy"></div>
+    </article>
+
+    <article class="proyecto" id="work-dema-magazine-xuni" data-nombre="dema magazine xuni" data-client="" data-date="" data-discipline="design, art direction, audiovisual" hidden>
+      <div class="portada"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una" loading="lazy"><p>descripción breve del proyecto</p></div>
+      <div class="mas"><img src="img/work/bolso.jpg" width="447" height="560" alt="Bolso de cuero negro abierto, con una cámara y papeles adentro" loading="lazy"><img src="img/work/revista.jpg" width="279" height="203" alt="Revista abierta con dos fotos de mujeres de espaldas" loading="lazy"><img src="img/work/ventilador.jpg" width="282" height="212" alt="Un ventilador frente a una cama, visto desde la ventana" loading="lazy"></div>
+    </article>
+
+    <article class="proyecto" id="work-sitcom-art-direction-xuni" data-nombre="sitcom art direction xuni" data-client="" data-date="" data-discipline="design, art direction, audiovisual" hidden>
+      <div class="portada"><img src="img/work/selfie.jpg" width="144" height="108" alt="Una mujer con anteojos negros y camisa blanca se saca una foto" loading="lazy"><p>descripción breve del proyecto</p></div>
+      <div class="mas"><img src="img/work/bolso.jpg" width="447" height="560" alt="Bolso de cuero negro abierto, con una cámara y papeles adentro" loading="lazy"><img src="img/work/tazas.jpg" width="320" height="213" alt="Dos tazas vistas desde arriba, con un saquito de té cada una" loading="lazy"><img src="img/work/revista.jpg" width="279" height="203" alt="Revista abierta con dos fotos de mujeres de espaldas" loading="lazy"></div>
+    </article>
+  </section>
 
   <!-- 5. ABOUT -->
   <section class="pagina" id="pagina-about" aria-label="About" hidden>
