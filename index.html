@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>documento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400&family=Spectral:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Fijos en todas las páginas -->
+<nav class="menu" aria-label="Menú">
+  <a href="#zine">zine</a>
+  <a href="#shop">shop</a>
+  <a href="#work">work</a>
+  <a href="#about">about</a>
+  <a href="#contact">contact</a>
+</nav>
+<a class="marca" href="#home">documento</a>
+
+<main>
+
+  <!-- 1. HOME y 2. ZINE: un mismo recorrido. El gris sube y descubre la zine -->
+  <div class="pagina" id="pagina-home">
+    <div class="gris"></div>
+
+    <!-- Menú de la derecha: section y note salen de data-section y data-note de cada parte -->
+    <dl class="datos">
+      <dt>issue</dt><dd>one<br>vivimos por el medio<br>no por el fin</dd>
+      <dt class="dato-date">date</dt><dd class="dato-date">january 2027</dd>
+      <dt>section</dt><dd id="dato-section">antes de llegar</dd>
+      <dt id="dato-tipo">note</dt><dd id="dato-note">introducción</dd>
+    </dl>
+
+    <div class="zine">
+
+      <section class="apertura" data-section="antes de llegar" data-note="introducción">
+        <h1>ANTES DE LLEGAR</h1>
+        <img src="img/playa.jpg" width="735" height="487" alt="Una mujer acostada al sol en la playa, de perfil, con los ojos cerrados y auriculares">
+        <div class="intro">
+          <p>Vivimos pensando en lo que viene después. En lo que falta, en lo que tenemos que alcanzar, en aquello que todavía no conseguimos terminar. Organizamos nuestras experiencias alrededor de un destino y muchas veces olvidamos todo lo que sucede mientras intentamos llegar.</p>
+          <p>Nos interesa aquello que sucede en el medio. Los procesos, las transformaciones, las contradicciones, los pequeños acontecimientos y las experiencias que no necesariamente conducen a un resultado. A través de imágenes, textos, objetos y registros, documento propone detenerse a observar lo que habitualmente pasa inadvertido. Porque quizás vivir no sea solamente llegar a algún lugar, sino reconocer todo aquello que ocurre mientras tanto.</p>
+        </div>
+      </section>
+
+      <section class="columna" data-section="antes de llegar" data-note="el valor de lo que sucede">
+        <p>Nos enseñaron a pensar en términos de principio y final. Empezar algo para terminarlo, estudiar para recibirse, trabajar para generar dinero, dinero para obtener resultados. Cada actividad parece necesitar una finalidad que justifique el tiempo invertido.</p>
+        <p>El resultado se convierte en una medida de valor. Lo que conseguimos parece tener más importancia que aquello que hicimos para conseguirlo.</p>
+        <p>Pero ¿qué sucede con todo lo que no llega a convertirse en un resultado? ¿Qué valor tiene una conversación que no resuelve nada?</p>
+        <p>¿Una fotografía que nunca se publica? ¿Una idea que cambia antes de materializarse? ¿Una tarde en la que aparentemente no hicimos nada? Existe una contradicción en la manera contemporánea de experimentar el tiempo: mientras más posibilidades tenemos de hacer cosas, menos parece alcanzarnos el tiempo para experimentarlas.</p>
+        <p>Vivimos anticipándonos. Pensamos en la próxima tarea mientras realizamos la actual, registramos un momento mientras sucede y muchas veces lo compartimos antes de haberlo comprendido.</p>
+        <p>El presente parece convertirse en una instancia de transición. Un espacio que debemos atravesar para llegar a otra cosa.</p>
+        <p>Sin embargo, el medio no es un espacio vacío entre dos acontecimientos. Es donde suceden las relaciones, donde aparecen las preguntas, donde las cosas cambian y donde se construye el sentido de aquello que hacemos.</p>
+      </section>
+
+      <section class="columna" data-section="antes de llegar" data-note="no todo tiene que llegar a alguna parte">
+        <p>La finalidad no es necesariamente el problema. Necesitamos objetivos, proyectos y direcciones para organizar nuestras vidas. El problema aparece cuando el resultado se convierte en la única justificación posible de una experiencia.</p>
+        <p>¿Qué pasa cuando una actividad deja de tener valor porque no produce algo visible? ¿Cuando una práctica se considera una pérdida de tiempo porque no genera dinero, reconocimiento o productividad?</p>
+        <p>La lógica de la eficiencia atraviesa cada vez más aspectos de nuestra vida cotidiana. Incluso las actividades que deberían permitirnos desconectar pueden quedar subordinadas a una finalidad: descansar para rendir mejor, hacer ejercicio para optimizar el cuerpo, viajar para acumular experiencias, leer para aprender algo útil.</p>
+        <p>Parece que incluso el tiempo libre necesita demostrar que está siendo bien utilizado.</p>
+        <p>Pero existen experiencias cuyo valor no puede medirse por lo que producen. Caminar sin destino, observar una superficie durante varios minutos, equivocarse durante un proceso creativo o permanecer en una conversación sin intentar llegar a una conclusión.</p>
+        <p>No son actividades improductivas. Son experiencias que no necesitan justificar su existencia a través de un resultado.</p>
+        <p>Vivimos por el medio, no por el fin. No porque el destino carezca de importancia, sino porque ninguna llegada puede reemplazar aquello que sucede durante el recorrido.</p>
+      </section>
+
+      <section data-section="antes de llegar" data-note="el tiempo también es político">
+        <div class="par">
+          <img src="img/aspiradora.jpg" width="564" height="423" alt="Una mujer descalza, de negro, pasa una aspiradora roja sobre las lomas de un desierto">
+          <img src="img/arbol.jpg" width="800" height="600" alt="Tela blanca tendida entre las ramas de un árbol">
+        </div>
+        <div class="politico">
+          <h2 class="nota">el tiempo también es político</h2>
+          <div>
+            <p>La posibilidad de detenerse no está distribuida de manera igualitaria. No todas las personas disponen del mismo tiempo libre, de las mismas condiciones materiales ni de las mismas posibilidades para decidir cómo utilizar sus horas.</p>
+            <p>El trabajo, las tareas de cuidado, las responsabilidades domésticas y las condiciones económicas intervienen directamente en la organización de la vida cotidiana.</p>
+            <p>La perspectiva de la política del tiempo permite ampliar la discusión: la aceleración no es solamente una experiencia individual, sino también una consecuencia de determinadas formas de organización social. Hablar de pausa también implica preguntarse quién puede permitírsela, qué actividades quedan desplazadas y qué estructuras hacen que determinadas personas tengan menos posibilidades de decidir sobre su propio tiempo.</p>
+            <p>Detenerse puede ser una elección, pero también es un privilegio condicionado por las circunstancias.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Librito: cada .hoja es una página, de a dos por vez (de a una en el celular). Para sumar páginas, agregar más .hoja -->
+      <section class="libro" data-section="antes de llegar" data-note="construida" aria-label="Construida">
+        <div class="hojas">
+          <div class="hoja">
+            <h2 class="titulo">CONSTRUIDA</h2>
+            <p>Numerosos seres humanos en el planeta Tierra se reconocen con alguno de los géneros socialmente construidos, constitutivos de relaciones sociales. Aproximadamente la mitad de la población mundial fue asignada al sexo femenino al nacer. Muchas se identifican como mujeres, alguna parte no lo hace y a otra le quitaron la chance de definir su identidad libremente.</p>
+            <p>La construcción histórica de lo femenino se le antepone a las palabras de cualquiera que se identifique mujer desde mucho antes de que pueda nombrarse. Una identidad generalizada y exigente que sirve como molde. Traer a la luz esto no implica demasiada profundidad, sino enfocar la mirada, revisar aquello que fue establecido como un orden natural.</p>
+            <p>Entre los siglos XVII y XVIII la caza de brujas funcionó de manera sistemática para terminar con algunas mujeres que le eran problemáticas al sistema capitalista y clerical. Bajo la figura de “brujas” se perseguía a quienes practicaban su sexualidad sin fines</p>
+          </div>
+          <div class="hoja">
+            <p>reproductivos, cosechaban su comida, se curaban con medicamentos caseros y elegían donde poner su fuerza de trabajo. Básicamente, decidían sobre sus cuerpos. Y decidir sobre el cuerpo femenino fue y es, algo altamente codiciado.</p>
+            <p>La construcción identitaria impuesta sobre la mujer ha ido mutando según la época y etiquetada para cumplir una funcionalidad en la sociedad capitalista y el mercado. Desde bebés de plástico catalogados como “juguetes”, para que las niñas fantaseen con ser un aparato reproductor sin saber lo que eso implica; hasta ofertas laborales de plataformas como OnlyFans donde el cuerpo es un medio para un fin y la decisión sobre él se delega a la demanda, haciéndolo cada día menos propio. Numerosas veces, como consecuencia de un arrinconamiento de condiciones económicas. Ejercer acción sobre un cuerpo ajeno sin su consentimiento, o pensarse libre de poder hacerlo, no únicamente de manera física, es un acto violento. Cabe aclarar que de ninguna manera busco reducir la práctica del juego o del trabajo, de niñas y mujeres. Lo que sí propongo es preguntarse:</p>
+          </div>
+          <div class="hoja">
+            <p class="pregunta">¿Cómo puede el cuerpo femenino ser al mismo tiempo una fuente de identidad, un espacio de encierro y un territorio de resistencia política?</p>
+          </div>
+          <div class="hoja">
+            <p>Forzadas a ese lugar, su contenedor de alma y esencia que alberga y reproduce fuerza de trabajo, pasa a transformarse en un espacio político, escenario de combates. Aunque se haya encerrado a las mujeres en sus propios cuerpos, con toda la ironía que eso carga, también se ha luchado por él desde sí mismo.</p>
+            <p>Intentar ir en contra de las estrategias del sistema desde afuera es absurdo, no es esa la salida. Digo esto sin intención de desalentar la autonomía femenina, sino para generar reflexiones acerca de posibles tácticas, y futuras estrategias, para resistir desde adentro. Vivir en un mundo opresivo nos hace parte, pero eso no implica renunciar a la transformación.</p>
+            <p>El poder está en el cuerpo que se mueve, en quien lo hace moverse. Hagan de sus cuerpos lo que quieran, ensúcienlos, márquenlos, vívanlos. Un cuerpo sin huellas está deshabitado. Un cuerpo vivo comunica.</p>
+          </div>
+        </div>
+        <div class="pasar">
+          <button class="flecha anterior" type="button" aria-label="Página anterior"><svg viewBox="0 0 104 8" aria-hidden="true"><path d="M0 4h103M99.5 .5 103 4l-3.5 3.5"/></svg></button>
+          <button class="flecha siguiente" type="button" aria-label="Página siguiente"><svg viewBox="0 0 104 8" aria-hidden="true"><path d="M0 4h103M99.5 .5 103 4l-3.5 3.5"/></svg></button>
+        </div>
+      </section>
+
+      <section class="moda" data-section="moda y política" data-note="introducción">
+        <h2 class="titulo">MODA Y POLÍTICA</h2>
+        <img src="img/botas.jpg" width="583" height="438" alt="Pies con medias blancas y, al lado, un par de botas negras vacías sobre el asfalto">
+        <div class="intro">
+          <p>La moda nunca fue solamente una cuestión estética. La ropa que usamos está atravesada por cuestiones sociales, culturales y políticas. A lo largo de la historia, vestirse también implicó responder a ciertas normas o encontrar maneras de cuestionarlas. Desde las mujeres que reclamaron el derecho a usar pantalones hasta las artesanas de la Puna que mantienen vivos sus saberes textiles, la indumentaria puede convertirse en una expresión de identidad, autonomía y resistencia. Porque detrás de cada prenda hay una historia sobre el cuerpo, la cultura y la sociedad en la que vivimos.</p>
+        </div>
+      </section>
+
+      <section class="pantalon" data-section="moda y política" data-note="el derecho al pantalón">
+        <h2 class="nota">el derecho al pantalón</h2>
+        <div class="columna">
+          <p>Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el tiempo en el que vivimos.</p>
+          <p>La historia del pantalón es también la historia de una disputa sobre quién puede ocupar el espacio público, cómo se define el cuerpo y qué significan las libertades individuales. En Europa y Estados Unidos, el pantalón fue durante siglos símbolo de autoridad masculina y del poder civilizado. En la Revolución Francesa, la prenda se vinculó a los sans-culottes, los trabajadores que encarnaban la nueva ciudadanía republicana, y se volvió un emblema de igualdad política. Aun así, en el siglo XIX las mujeres estaban excluidas de la mayoría de los derechos civiles, y con ello se les prohibía vestir “ropa masculina”, incluido el pantalón: la política del vestir se volvió una forma de control social.</p>
+          <p>Durante el cambio de siglo, a fines del XIX y principios del XX, mujeres pioneras comenzaron a apropiarse de prendas que hasta entonces se consideraban exclusivas de los hombres. En 1911, la introducción de la falda-pantalón causó conmoción en las calles de Europa, generando reacciones tan intensas que se requirió resguardo policial. La simple idea de que una mujer usara una prenda tradicionalmente masculina fue interpretada como un desafío a las normas sociales y de género.</p>
+          <p>En términos culturales, el derecho al pantalón es un documento visual: aparece en fotografías, cine, propaganda, revistas, campañas y en el archivo de la moda global. Es una evidencia de un proceso social complejo en el que cuerpos, normas, identidades y poderes se interrelacionan. La moda, en este caso, no solo cubre cuerpos sino que los inscribe en luchas culturales y políticas. Este número de la zine aborda ese recorrido, no en términos de moda comercial sino como punto de inflexión profundo en las tensiones de género, sociedad, corporeidad y estética.</p>
+          <img src="img/capa.jpg" width="175" height="261" alt="Grabado antiguo de una mujer con sombrero, capa y pantalón">
+        </div>
+      </section>
+
+      <section class="crean" data-section="moda y política" data-note="mujeres que crean">
+        <h2 class="nota">mujeres que crean</h2>
+        <img src="img/sillas.jpg" width="723" height="405" alt="Una mujer de traje negro camina junto a dos sillas de cuero y una mesa baja">
+        <div class="intro">
+          <p>La moda nunca fue solamente una cuestión estética. La ropa que usamos está atravesada por cuestiones sociales, culturales y políticas. A lo largo de la historia, vestirse también implicó responder a ciertas normas o encontrar maneras de cuestionarlas. Desde las mujeres que reclamaron el derecho a usar pantalones hasta las artesanas de la Puna que mantienen vivos sus saberes textiles, la indumentaria puede convertirse en una expresión de identidad, autonomía y resistencia. Porque detrás de cada prenda hay una historia sobre el cuerpo, la cultura y la sociedad en la que vivimos.</p>
+        </div>
+      </section>
+
+      <!-- Entrevistas: se pasan en horizontal. data-interview es el nombre que muestra el menú de la derecha.
+           Los textos son los de relleno del Figma -->
+      <section class="entrevistas" data-section="moda y política" data-note="" tabindex="0" aria-label="Entrevistas">
+        <article class="entrevista" data-interview="milena">
+          <img class="retrato" src="img/estudio.jpg" width="480" height="359" alt="Una mujer apoyada en un carro azul revisa una cámara en un estudio luminoso">
+          <button class="flecha siguiente" type="button" aria-label="Siguiente entrevista"><svg viewBox="0 0 104 8" aria-hidden="true"><path d="M0 4h103M99.5 .5 103 4l-3.5 3.5"/></svg></button>
+          <div class="inclinado">
+            <p class="larga">Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el</p>
+            <div class="media">
+              <p>Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el tiempo en el que vivimos.</p>
+              <p>La historia del pantalón es también la historia de una disputa sobre quién puede ocupar el espacio público, cómo se define el cuerpo y qué significan las libertades individuales. En Europa y Estados Unidos, el pantalón fue durante siglos símbolo de autoridad masculina y del poder civilizado. En la Revolución</p>
+            </div>
+            <p class="larga">Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el</p>
+            <div class="angosta">
+              <p>Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el tiempo en el que vivimos.</p>
+              <p>La historia del pantalón es también la historia de una disputa sobre quién puede ocupar el espacio público, cómo se define el cuerpo y qué significan las libertades individuales.</p>
+            </div>
+            <p class="larga">Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el</p>
+            <div class="media">
+              <p>Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el tiempo en el que vivimos.</p>
+              <p>La historia del pantalón es también la historia de una disputa sobre quién puede ocupar el espacio público, cómo se define el cuerpo y qué significan las libertades individuales. En Europa y Estados Unidos, el pantalón fue durante siglos símbolo de autoridad masculina y del poder civilizado. En la Revolución</p>
+            </div>
+          </div>
+          <img class="chica" data-clara src="img/musculosa.jpg" width="125" height="93" alt="Una mujer de espaldas se acomoda el pelo">
+          <img class="grande" data-clara src="img/cardigan.jpg" width="206" height="154" alt="Cardigan rojo, remera blanca y falda gris">
+        </article>
+        <article class="entrevista milena" data-interview="milena">
+          <img class="retrato" src="img/pared.jpg" width="313" height="400" alt="Una mujer vestida de blanco, en cuclillas contra una pared, mira a cámara">
+          <h2 class="nota">milena</h2>
+          <button class="flecha anterior" type="button" aria-label="Entrevista anterior"><svg viewBox="0 0 104 8" aria-hidden="true"><path d="M0 4h103M99.5 .5 103 4l-3.5 3.5"/></svg></button>
+          <div class="inclinado">
+            <p class="larga">Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el</p>
+            <div class="media">
+              <p>Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el tiempo en el que vivimos.</p>
+              <p>La historia del pantalón es también la historia de una disputa sobre quién puede ocupar el espacio público, cómo se define el cuerpo y qué significan las libertades individuales. En Europa y Estados Unidos, el pantalón fue durante siglos símbolo de autoridad masculina y del poder civilizado. En la Revolución</p>
+            </div>
+            <p class="larga">Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el</p>
+            <div class="angosta">
+              <p>Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el tiempo en el que vivimos.</p>
+              <p>La historia del pantalón es también la historia de una disputa sobre quién puede ocupar el espacio público, cómo se define el cuerpo y qué significan las libertades individuales.</p>
+            </div>
+            <p class="larga">Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el</p>
+            <div class="media">
+              <p>Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el tiempo en el que vivimos.</p>
+              <p>La historia del pantalón es también la historia de una disputa sobre quién puede ocupar el espacio público, cómo se define el cuerpo y qué significan las libertades individuales. En Europa y Estados Unidos, el pantalón fue durante siglos símbolo de autoridad masculina y del poder civilizado. En la Revolución</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="informate" data-section="infórmate" data-note="venus schwidrowski">
+        <h2 class="titulo">INFÓRMATE</h2>
+        <img src="img/escritorio.jpg" width="633" height="474" alt="Escritorio con libros de arte abiertos, dibujos, un teclado y una pantalla">
+        <div class="intro">
+          <p>La moda nunca fue solamente una cuestión estética. La ropa que usamos está atravesada por cuestiones sociales, culturales y políticas. A lo largo de la historia, vestirse también implicó responder a ciertas normas o encontrar maneras de cuestionarlas. Desde las mujeres que reclamaron el derecho a usar pantalones hasta las artesanas de la Puna que mantienen vivos sus saberes textiles, la indumentaria puede convertirse en una expresión de identidad, autonomía y resistencia. Porque detrás de cada prenda hay una historia sobre el cuerpo, la cultura y la sociedad en la que vivimos.</p>
+        </div>
+        <div class="columna">
+          <p>Cada prenda, imagen o tendencia refleja el contexto social, económico y político del momento. Vestirse también es una forma de expresar, cuestionar y documentar el tiempo en el que vivimos.</p>
+          <p>La historia del pantalón es también la historia de una disputa sobre quién puede ocupar el espacio público, cómo se define el cuerpo y qué significan las libertades individuales. En Europa y Estados Unidos, el pantalón fue durante siglos símbolo de autoridad masculina y del poder civilizado. En la Revolución Francesa, la prenda se vinculó a los sans-culottes, los trabajadores que encarnaban la nueva ciudadanía republicana, y se volvió un emblema de igualdad política. Aun así, en el siglo XIX las mujeres estaban excluidas de la mayoría de los derechos civiles, y con ello se les prohibía vestir “ropa masculina”, incluido el pantalón: la política del vestir se volvió una forma de control social.</p>
+          <p>Durante el cambio de siglo, a fines del XIX y principios del XX, mujeres pioneras comenzaron a apropiarse de prendas que hasta entonces se consideraban exclusivas de los hombres. En 1911, la introducción de la falda-pantalón causó conmoción en las calles de Europa, generando reacciones tan intensas que se requirió resguardo policial. La simple idea de que una mujer usara una prenda tradicionalmente masculina fue interpretada como un desafío a las normas sociales y de género.</p>
+          <p>En términos culturales, el derecho al pantalón es un documento visual: aparece en fotografías, cine, propaganda, revistas, campañas y en el archivo de la moda global. Es una evidencia de un proceso social complejo en el que cuerpos, normas, identidades y poderes se interrelacionan. La moda, en este caso, no solo cubre cuerpos sino que los inscribe en luchas culturales y políticas. Este número de la zine aborda ese recorrido, no en términos de moda comercial sino como punto de inflexión profundo en las tensiones de género, sociedad, corporeidad y estética.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 3. SHOP: cada lomo abre su producto. data-tipo, data-nombre y data-precio van a la ficha -->
+  <section class="pagina" id="pagina-shop" aria-label="Shop" hidden>
+    <div class="estante">
+      <div class="lomos">
+        <button class="lomo" type="button" aria-expanded="false" data-tipo="zine" data-nombre="01 vivimos por el medio" data-precio="$0">
+          <span>zine 01</span><span>vivimos por el medio no por el fin</span>
+        </button>
+        <div class="ventana">
+          <img class="producto" src="img/zine-01.jpg" width="459" height="669" alt="La zine 01 de documento, con costura a la vista y tapa impresa en gris">
+        </div>
+        <button class="lomo" type="button" aria-expanded="false" data-tipo="calendario" data-nombre="" data-precio="">
+          <span>calendario</span>
+        </button>
+        <div class="cajon"><img class="producto" src="img/calendario.jpg" width="680" height="954" alt="Calendario 2027 de documento: los doce meses, cada uno con el dibujo de un zapato verde y negro"></div>
+      </div>
+
+      <div class="compra">
+        <div class="ficha">
+          <span id="ficha-tipo">zine</span><span id="ficha-nombre"></span>
+          <button class="azul" id="ficha-shop" type="button" aria-expanded="false" aria-controls="checkout">shop</button><span id="ficha-precio"></span>
+        </div>
+
+        <!-- Checkout: el pago todavía no está conectado (ver "checkout" en sitio.js) -->
+        <form id="checkout" novalidate hidden>
+          <label class="campo"><span>nombre</span><input name="nombre" type="text" autocomplete="name" required></label>
+          <label class="campo"><span>mail</span><input name="mail" type="email" autocomplete="email" required></label>
+          <label class="campo"><span>teléfono</span><input name="teléfono" type="tel" autocomplete="tel" required></label>
+          <fieldset class="campo">
+            <legend>envío</legend>
+            <label><input type="radio" name="envio" value="domicilio" checked> a domicilio</label>
+            <label><input type="radio" name="envio" value="retiro"> retiro en persona</label>
+          </fieldset>
+          <div id="domicilio">
+            <label class="campo"><span>dirección</span><input name="dirección" type="text" autocomplete="street-address" required></label>
+            <label class="campo"><span>ciudad</span><input name="ciudad" type="text" autocomplete="address-level2" required></label>
+            <label class="campo"><span>provincia</span><input name="provincia" type="text" autocomplete="address-level1" required></label>
+            <label class="campo"><span>código postal</span><input name="código postal" type="text" autocomplete="postal-code" required></label>
+          </div>
+          <fieldset class="campo">
+            <legend>pago</legend>
+            <label><input type="radio" name="pago" value="mercado pago" checked> mercado pago</label>
+            <label><input type="radio" name="pago" value="apple pay"> apple pay</label>
+          </fieldset>
+          <p class="campo"><span>total</span><span id="total"></span></p>
+          <button class="azul" id="pagar">pagar con mercado pago</button>
+          <p id="aviso" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WORK: espera su diseño -->
+  <div class="pagina" id="pagina-work" hidden></div>
+
+  <!-- 5. ABOUT -->
+  <section class="pagina" id="pagina-about" aria-label="About" hidden>
+    <dl class="datos">
+      <dt>owner</dt><dd>malena ariza</dd>
+      <dt>age</dt><dd>22</dd>
+      <dt>discipline</dt><dd>multidisciplinar designer</dd>
+    </dl>
+    <img src="img/plato.jpg" width="670" height="500" alt="Plato ovalado con flores azules, usado, con dos tenedores y dos cuchillos encima">
+    <div class="bio">
+      <p>Soy Malena Ariza, tengo 21 años y creo desde la práctica, desde la experiencia y desde la necesidad de registrar. Mi formación no empezó en una facultad, sino en producciones de moda, en estudios, en equipos y en imágenes que se construyen entre cuerpos, objetos y conversaciones. Desde los 16 estoy cerca de la moda, entre estilismo, dirección, vestuario e imagen. Ahí aprendí que comunicar es observar antes que ejecutar, es tocar, pensar, editar y traducir. La moda me enseñó sensibilidad, gesto y tiempo; me enseñó que lo que se muestra es político y que lo que se oculta también lo es.</p>
+      <p>Para mí, diseñar es observar y registrar. Es editar el mundo para volverlo visible y comprensible. El diseño resuelve, pero también comunica, transmite y documenta. No separo disciplinas. La moda, el arte, el cine, el diseño y la cultura funcionan como un mismo lenguaje para construir sentido. No entiendo el diseño como un ejercicio aislado, sino como una forma de mirar lo real y darle forma.</p>
+      <p>Me interesan las huellas: lo que se desgasta, lo que se mancha, lo que envejece, lo que emociona y lo que cambia de forma.</p>
+      <p>Lo digital y lo analógico conviven sin jerarquías, como si pertenecieran al mismo archivo personal. Una textura, una tipografía, una captura de pantalla o una prenda pueden convertirse en herramientas narrativas. Diseñar es guardar fragmentos de lo que se vive y convertirlos en evidencia visual.</p>
+      <p>Hay algo de nostalgia en todo lo que hago, un intento por volver a lo que fuimos y también por imaginar lo que todavía podemos ser. Me atrae el diseño como documento: registrar procesos, errores, materiales, gestos y memorias que no siempre se nombran. Documentar no es solo conservar; es existir, es comprender quiénes somos hoy, quiénes fuimos y quiénes queremos llegar a ser.</p>
+      <p>Creo identidades, imágenes y universos visuales donde lo estético y lo conceptual se encuentran para construir proyectos honestos, sensibles y fuertes. Me interesa diseñar desde el archivo, desde la memoria y desde la sensación. Cada proyecto es una conversación entre lo que se ve y lo que se siente. Crear, para mí, es recordar y dejar constancia.</p>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT -->
+  <section class="pagina" id="pagina-contact" aria-label="Contact" hidden>
+    <p class="gmail"><span>gmail</span><a href="mailto:arizamalenaa@gmail.com">arizamalenaa@gmail.com</a></p>
+    <p class="instagram"><span>instagram</span><a href="https://www.instagram.com/documentoestudio/" target="_blank" rel="noopener">documento estudio</a></p>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <img src="img/sello.jpg" width="215" height="116" alt="Sello de documento, multidisciplinar">
+  <p><a href="mailto:arizamalenaa@gmail.com">arizamalenaa@gmail.com</a><br><a href="https://www.instagram.com/documentoestudio/" target="_blank" rel="noopener">@documentoestudio</a></p>
+</footer>
+
+<script src="sitio.js"></script>
+</body>
+</html>
