@@ -15,7 +15,7 @@ services:
     healthCheckPath: /salud
     envVars:
       - key: SITIO_URL # la dirección del sitio, sin barra al final
-        value: https://documento.onrender.com
+        value: https://documento-00bk.onrender.com
       - key: MP_ACCESS_TOKEN # se carga en Render, nunca en el código
         sync: false
       - key: PEDIDOS_CLAVE # para entrar a /pedidos
