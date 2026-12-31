@@ -246,7 +246,6 @@ a { color: inherit; text-decoration: none; }
 #pagina-work .datos dd { margin: 0; }
 .trabajos { position: fixed; z-index: 3; left: var(--menu-x); top: var(--lista-y); width: 13.4em; font-size: var(--t-lista); line-height: 1.25; }
 .trabajos a { display: block; width: fit-content; }
-.trabajos :is(a:hover, [aria-current]) { text-decoration: underline; text-underline-offset: .2em; }
 .tira-fotos { width: 9.4vw; margin-left: var(--c5); }
 .tira-fotos a { display: block; margin-bottom: 1.1vw; opacity: .3; transition: opacity .3s; }
 .tira-fotos:has(a:is(:hover, :focus-visible)) a { opacity: .15; }
@@ -262,25 +261,27 @@ a { color: inherit; text-decoration: none; }
 .vista img { aspect-ratio: var(--p, 1); }
 .vista figcaption { margin-top: 1em; text-align: right; font-size: .85em; }
 
-/* un trabajo abierto: entra entero en la pantalla. La portada arriba y tres fotos abajo, que se achican si falta alto */
+/* un trabajo abierto: la composición del diseño, que entra entera en la pantalla.
+   Si falta alto, se acercan las dos filas y se achican las tres fotos de abajo (--u) */
 .abierto :is(.tira-fotos, .vista) { display: none; }
 #pagina-work.abierto { padding-top: 0; }
 .proyecto {
-  --u: clamp(.55vw, (100svh - var(--lista-fin) - 3vw) / 25.7, .92vw);
-  --fila: max(var(--lista-fin), min(62vw, 100svh - 3vw - 25.7 * var(--u)));
-  --portada-y: max(var(--menu-y), min(30.7vw, var(--fila) - 31.4vw));
-  --mas-x: calc(71vw - 47.8 * var(--u)); /* termina antes de la descripción */
+  --texto-y: calc(var(--datos-y) + var(--t-menu) * 10.9); /* debajo de los datos */
+  --texto-fin: calc(var(--texto-y) + var(--t-lista) * 10 + 1.2vw); /* lugar para 8 renglones de descripción */
+  --u: clamp(.5vw, (100svh - var(--texto-fin) - 2.5vw) / 25.7, 1vw);
+  --fila: max(var(--texto-fin), var(--lista-fin), min(62.1vw, 100svh - 2.5vw - 25.7 * var(--u)));
+  --portada-fin: min(var(--fila) * .6 + 11.8vw, var(--fila) - 1.5vw);
+  --mas-x: calc(61.8vw - 23.9 * var(--u));
   position: relative; min-height: 100svh;
 }
 .proyecto > * { position: absolute; }
-.portada { left: max(14.5vw, var(--menu-x) + var(--t-lista) * 13.4 + 1vw); top: var(--portada-y); }
-.portada img { width: min(27.1vw, (var(--fila) - var(--portada-y) - 1.5vw) * var(--p, 1)); }
+.portada { left: 31.8vw; top: var(--menu-y); height: calc(var(--portada-fin) - var(--menu-y)); display: flex; align-items: flex-end; }
+.portada img { width: min(27.2vw, (var(--portada-fin) - var(--menu-y)) * var(--p, 1)); }
 .mas { left: 0; top: var(--fila); }
 .mas img { position: absolute; top: 0; left: 2.7vw; width: min(20.5 * var(--u), 25.7 * var(--u) * var(--p, 1)); }
 .mas img:nth-child(2) { left: var(--mas-x); width: min(23.7 * var(--u), 25.7 * var(--u) * var(--p, 1)); }
 .mas img:nth-child(3) { left: calc(var(--mas-x) + 23.7 * var(--u)); width: min(24.1 * var(--u), 25.7 * var(--u) * var(--p, 1)); }
-.descripcion { left: var(--c6); top: min(46.5vw, 100svh - 14em); width: 24vw; font: 300 var(--t-intro)/1.46 var(--serifa); color: var(--lectura); }
-@media (min-width: 821px) and (max-aspect-ratio: 118/100) { .proyecto { --u: 1vw; --mas-x: 37.9vw; } } /* ventana alta: igual al diseño */
+.descripcion { left: var(--c6); top: max(var(--texto-y), min(46vw, var(--fila) - var(--t-lista) * 10 - 1.2vw)); width: max(20vw, 26em); font-size: var(--t-lista); line-height: 1.25; }
 
 /* ---------- about ---------- */
 #pagina-about { position: relative; padding-top: calc(var(--datos-y) + 8.4vw); }
@@ -384,8 +385,9 @@ body[data-pagina="shop"] .pie p { position: static; margin-left: var(--c7); padd
   .abierto .trabajos { order: 1; }
   .proyecto { min-height: 0; }
   .proyecto > *, .mas img { position: static; }
+  .portada { display: block; height: auto; }
   .portada img, .mas img:nth-child(n), .descripcion { width: 100%; margin: 0 0 14px; }
-  .descripcion { margin-block: 22px 32px; }
+  .descripcion { margin-block: 18px 28px; font-size: 12px; line-height: 1.35; }
 
   #pagina-about { padding: 54px 16px 0 var(--columna-x); }
   #pagina-about .datos { width: 82px; }
