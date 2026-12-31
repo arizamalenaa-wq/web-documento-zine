@@ -6,7 +6,7 @@
 <title>documento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400&family=Spectral:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
   <a href="#about">about</a>
   <a href="#contact">contact</a>
 </nav>
-<a class="marca" href="#home">documento</a>
+<a class="marca" href="#home"><span>documento</span></a>
 
 <main>
 
@@ -204,7 +204,8 @@
     </div>
   </div>
 
-  <!-- 3. SHOP: cada lomo abre su producto. data-tipo, data-nombre y data-precio van a la ficha -->
+  <!-- 3. SHOP: cada lomo abre su producto. data-tipo, data-nombre y data-precio van a la ficha.
+       data-formato es para lo digital: se muestra en el checkout, que no pide envío -->
   <section class="pagina" id="pagina-shop" aria-label="Shop" hidden>
     <div class="estante">
       <div class="lomos">
@@ -214,7 +215,7 @@
         <div class="ventana">
           <img class="producto" src="img/zine-01.jpg" width="459" height="669" alt="La zine 01 de documento, con costura a la vista y tapa impresa en gris">
         </div>
-        <button class="lomo" type="button" aria-expanded="false" data-tipo="calendario" data-nombre="" data-precio="">
+        <button class="lomo" type="button" aria-expanded="false" data-tipo="calendario" data-nombre="" data-precio="" data-formato="archivo pdf para imprimir en tu casa">
           <span>calendario</span>
         </button>
         <div class="cajon"><img class="producto" src="img/calendario.jpg" width="680" height="954" alt="Calendario 2027 de documento: los doce meses, cada uno con el dibujo de un zapato verde y negro"></div>
@@ -231,7 +232,8 @@
           <label class="campo"><span>nombre</span><input name="nombre" type="text" autocomplete="name" required></label>
           <label class="campo"><span>mail</span><input name="mail" type="email" autocomplete="email" required></label>
           <label class="campo"><span>teléfono</span><input name="teléfono" type="tel" autocomplete="tel" required></label>
-          <fieldset class="campo">
+          <p class="campo" id="formato" hidden><span>formato</span><span></span></p>
+          <fieldset class="campo" id="envio">
             <legend>envío</legend>
             <label><input type="radio" name="envio" value="domicilio" checked> a domicilio</label>
             <label><input type="radio" name="envio" value="retiro"> retiro en persona</label>

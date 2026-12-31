@@ -12,8 +12,8 @@ const MP_API = process.env.MP_API || 'https://api.mercadopago.com';
 // "$12.000" y "$12.000,50" son precios válidos; vacío o $0 no se puede comprar
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const productos = {};
-for (const [, tipo, nombre, precio] of html.matchAll(/data-tipo="([^"]*)" data-nombre="([^"]*)" data-precio="([^"]*)"/g)) {
-  productos[tipo] = { titulo: `${tipo} ${nombre}`.trim(), precio: leerPrecio(precio) };
+for (const [, tipo, nombre, precio, formato] of html.matchAll(/data-tipo="([^"]*)" data-nombre="([^"]*)" data-precio="([^"]*)"(?: data-formato="([^"]*)")?/g)) {
+  productos[tipo] = { titulo: `${tipo} ${nombre}`.trim(), precio: leerPrecio(precio), formato };
 }
 function leerPrecio(texto) {
   const limpio = texto.replace(/[$\s]/g, '');
@@ -61,8 +61,9 @@ async function crearPago(req) {
 
   const pedido = { producto: producto.titulo, nombre: campo('nombre'), mail: campo('mail'), telefono: campo('teléfono') };
   if (!/^\S+@\S+\.\S+$/.test(pedido.mail)) throw new Rechazo(400, 'revisá: mail');
-  pedido.envio = datos.envio === 'retiro' ? 'retiro en persona' : 'a domicilio';
-  if (datos.envio !== 'retiro') {
+  if (producto.formato) pedido.envio = `${producto.formato} (mandar por mail)`;
+  else pedido.envio = datos.envio === 'retiro' ? 'retiro en persona' : 'a domicilio';
+  if (!producto.formato && datos.envio !== 'retiro') {
     pedido.direccion = ['dirección', 'ciudad', 'provincia', 'código postal'].map(campo).join(', ');
   }
 

@@ -197,7 +197,8 @@ abrirEn(0);
 const lomos = [...document.querySelectorAll('.lomo')];
 const checkout = document.getElementById('checkout');
 const lomoAbierto = () => lomos.find(lomo => lomo.getAttribute('aria-expanded') === 'true');
-const envioElegido = () => checkout.envio.value === 'domicilio' ? ' + envío a confirmar' : '';
+const formato = () => (lomoAbierto() || lomos[0]).dataset.formato || ''; // solo lo digital tiene formato
+const envioElegido = () => !formato() && checkout.envio.value === 'domicilio' ? ' + envío a confirmar' : '';
 const ficha = dato => document.getElementById('ficha-' + dato);
 
 // la zine se destapa corriendo el lomo del calendario; el calendario sale de atrás de su lomo.
@@ -227,7 +228,16 @@ function abrirLomo(abierto) {
   poner(ficha('tipo'), tipo);
   poner(ficha('nombre'), nombre);
   poner(ficha('precio'), precio);
+  verEnvio();
   poner(document.getElementById('total'), abierto ? (precio || 'precio a confirmar') + envioElegido() : '');
+}
+function verEnvio() {
+  document.getElementById('formato').hidden = !formato();
+  poner(document.querySelector('#formato span + span'), formato());
+  document.getElementById('envio').hidden = !!formato();
+  const domicilio = document.getElementById('domicilio');
+  domicilio.hidden = !!formato() || checkout.envio.value !== 'domicilio';
+  for (const campo of domicilio.querySelectorAll('input')) campo.disabled = domicilio.hidden;
 }
 // con una imagen o el checkout abiertos, el hover no cambia nada: se cambia con click
 const enCompra = () => !checkout.hidden;
@@ -267,9 +277,6 @@ ficha('shop').addEventListener('click', () => {
 });
 
 checkout.addEventListener('change', () => {
-  const domicilio = document.getElementById('domicilio');
-  domicilio.hidden = checkout.envio.value !== 'domicilio';
-  for (const campo of domicilio.querySelectorAll('input')) campo.disabled = domicilio.hidden;
   poner(document.getElementById('pagar'), 'pagar con ' + checkout.pago.value);
   abrirLomo(lomoAbierto());
 });
