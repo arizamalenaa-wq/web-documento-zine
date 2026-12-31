@@ -263,6 +263,7 @@ document.addEventListener('click', e => {
    el cobro lo hace pagos/servidor.js, que manda a la página de Mercado Pago */
 const PAGOS = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:3000' : 'https://documento-pagos.onrender.com';
 const aviso = document.getElementById('aviso');
+const SIN_APPLE_PAY = 'apple pay todavía no está disponible. elegí mercado pago o transferencia.';
 
 function verCheckout(abierto) {
   checkout.hidden = !abierto;
@@ -277,7 +278,7 @@ ficha('shop').addEventListener('click', () => {
 });
 
 checkout.addEventListener('change', () => {
-  poner(document.getElementById('pagar'), 'pagar con ' + checkout.pago.value);
+  poner(aviso, checkout.pago.value === 'apple pay' ? SIN_APPLE_PAY : '');
   abrirLomo(lomoAbierto());
 });
 
@@ -291,6 +292,8 @@ checkout.addEventListener('submit', async e => {
     faltan[0].focus();
     return;
   }
+  if (checkout.pago.value === 'apple pay') return poner(aviso, SIN_APPLE_PAY);
+  if (checkout.pago.value === 'transferencia') return pedirPorMail();
   const pagar = document.getElementById('pagar');
   pagar.disabled = true;
   poner(aviso, 'abriendo mercado pago, puede tardar un minuto…');
@@ -308,6 +311,19 @@ checkout.addEventListener('submit', async e => {
   }
   pagar.disabled = false;
 });
+// transferencia: el pedido se manda por mail y se contesta con los datos para transferir
+function pedirPorMail() {
+  const { tipo, nombre, precio } = (lomoAbierto() || lomos[0]).dataset;
+  if (!/[1-9]/.test(precio)) return poner(aviso, 'este producto todavía no está a la venta');
+  const lineas = [`producto: ${tipo} ${nombre}`.trim(), `total: ${document.getElementById('total').textContent}`];
+  for (const campo of checkout.querySelectorAll('.campo input:not([type="radio"]):enabled')) lineas.push(`${campo.name}: ${campo.value.trim()}`);
+  lineas.push(`envío: ${formato() || (checkout.envio.value === 'retiro' ? 'retiro en persona' : 'a domicilio')}`, 'pago: transferencia');
+  const enlace = document.createElement('a');
+  enlace.href = `mailto:arizamalenaa@gmail.com?subject=${encodeURIComponent('pedido ' + tipo)}&body=${encodeURIComponent(lineas.join('\r\n'))}`;
+  enlace.textContent = 'mandanos tu pedido por mail';
+  aviso.replaceChildren(enlace, ' y te respondemos con los datos para transferir.');
+  aviso.scrollIntoView({ block: 'nearest' });
+}
 addEventListener('pageshow', e => { if (e.persisted) { document.getElementById('pagar').disabled = false; poner(aviso, ''); } });
 
 abrirLomo(null);

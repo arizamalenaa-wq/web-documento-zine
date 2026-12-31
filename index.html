@@ -233,23 +233,25 @@
           <label class="campo"><span>mail</span><input name="mail" type="email" autocomplete="email" required></label>
           <label class="campo"><span>teléfono</span><input name="teléfono" type="tel" autocomplete="tel" required></label>
           <p class="campo" id="formato" hidden><span>formato</span><span></span></p>
-          <fieldset class="campo" id="envio">
-            <legend>envío</legend>
+          <div class="campo opciones" id="envio" role="radiogroup" aria-label="envío">
+            <span>envío</span>
             <label><input type="radio" name="envio" value="domicilio" checked> a domicilio</label>
             <label><input type="radio" name="envio" value="retiro"> retiro en persona</label>
-          </fieldset>
+          </div>
           <div id="domicilio">
             <label class="campo"><span>dirección</span><input name="dirección" type="text" autocomplete="street-address" required></label>
             <label class="campo"><span>ciudad</span><input name="ciudad" type="text" autocomplete="address-level2" required></label>
             <label class="campo"><span>provincia</span><input name="provincia" type="text" autocomplete="address-level1" required></label>
             <label class="campo"><span>código postal</span><input name="código postal" type="text" autocomplete="postal-code" required></label>
           </div>
-          <fieldset class="campo">
-            <legend>pago</legend>
+          <div class="campo opciones" role="radiogroup" aria-label="pago">
+            <span>pago</span>
             <label><input type="radio" name="pago" value="mercado pago" checked> mercado pago</label>
-          </fieldset>
+            <label><input type="radio" name="pago" value="transferencia"> transferencia</label>
+            <label><input type="radio" name="pago" value="apple pay"> apple pay</label>
+          </div>
           <p class="campo"><span>total</span><span id="total"></span></p>
-          <button class="azul" id="pagar">pagar con mercado pago</button>
+          <button class="azul" id="pagar">buy</button>
           <p id="aviso" role="status"></p>
         </form>
       </div>
