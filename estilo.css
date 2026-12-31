@@ -160,10 +160,10 @@ a { color: inherit; text-decoration: none; }
 .entrevista .nota { position: absolute; left: var(--c5); top: 8.7vw; }
 /* mismo alto que la primera foto: ancho de dos columnas por las proporciones de cada una */
 .milena .retrato { width: calc(var(--a2) * 359 / 480 * 313 / 400); }
-/* las fotos del costado aparecen al pasar el mouse por el texto o por su lugar */
+/* cada foto del costado aparece sola al pasar el mouse por su lugar, y se va al salir */
 @media (hover: hover) {
   .entrevista :is(.chica, .grande) { opacity: 0; transition: opacity .6s; }
-  .entrevista:has(:is(.inclinado, .chica, .grande):hover) :is(.chica, .grande) { opacity: 1; }
+  .entrevista :is(.chica, .grande):hover { opacity: 1; }
 }
 .entrevista .chica { position: absolute; left: var(--c7); top: 53vw; width: 8.9%; }
 .entrevista .grande { position: absolute; left: var(--c6); top: 63vw; width: var(--a1); }
