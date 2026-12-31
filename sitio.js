@@ -250,7 +250,8 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- checkout: se abre debajo de "shop" ----------
-   Falta conectar el cobro (mercado pago y apple pay). Hasta entonces no guarda ni manda nada */
+   el cobro lo hace pagos/servidor.js, que manda a la página de Mercado Pago */
+const PAGOS = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:3000' : 'https://documento-pagos.onrender.com';
 const aviso = document.getElementById('aviso');
 
 function verCheckout(abierto) {
@@ -261,6 +262,7 @@ function verCheckout(abierto) {
 ficha('shop').addEventListener('click', () => {
   verCheckout(!enCompra());
   if (enCompra()) abrirLomo(lomoAbierto() || lomos[0]);
+  if (enCompra()) fetch(PAGOS + '/salud').catch(() => {}); // el servicio gratuito se duerme: esto lo va despertando
   if (enCompra() && matchMedia('(max-width: 820px)').matches) scrollTo({ top: 0, behavior: movimiento() });
 });
 
@@ -272,7 +274,7 @@ checkout.addEventListener('change', () => {
   abrirLomo(lomoAbierto());
 });
 
-checkout.addEventListener('submit', e => {
+checkout.addEventListener('submit', async e => {
   e.preventDefault();
   const campos = [...checkout.querySelectorAll('.campo input:not([type="radio"])')];
   const faltan = campos.filter(campo => !campo.disabled && !campo.checkValidity());
@@ -282,10 +284,38 @@ checkout.addEventListener('submit', e => {
     faltan[0].focus();
     return;
   }
-  poner(aviso, `${checkout.pago.value} todavía no está conectado. No se cobró nada y el pedido no se envió.`);
+  const pagar = document.getElementById('pagar');
+  pagar.disabled = true;
+  poner(aviso, 'abriendo mercado pago, puede tardar un minuto…');
+  try {
+    const respuesta = await fetch(PAGOS + '/pago', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...Object.fromEntries(new FormData(checkout)), producto: (lomoAbierto() || lomos[0]).dataset.tipo }),
+    });
+    const { url, error } = await respuesta.json();
+    if (url) return location.assign(url);
+    poner(aviso, error);
+  } catch {
+    poner(aviso, 'no pudimos abrir mercado pago. No se cobró nada, probá de nuevo.');
+  }
+  pagar.disabled = false;
 });
+addEventListener('pageshow', e => { if (e.persisted) { document.getElementById('pagar').disabled = false; poner(aviso, ''); } });
 
 abrirLomo(null);
+
+// a la vuelta de Mercado Pago
+const vuelta = {
+  aprobado: 'gracias por tu compra. mercado pago te manda el comprobante por mail.',
+  pendiente: 'tu pago está pendiente. mercado pago te avisa cuando se acredite.',
+  rechazado: 'el pago no se completó. podés probar de nuevo.',
+}[new URLSearchParams(location.search).get('pago')];
+if (vuelta) {
+  verCheckout(true);
+  poner(aviso, vuelta);
+  history.replaceState(null, '', location.pathname + '#shop');
+}
 
 /* ---------- textos fijos: blancos mientras pasan sobre una foto ---------- */
 function actualizarColor() {

@@ -1,0 +1,22 @@
+# Render: el sitio (estático, siempre prendido) y el servicio que cobra con Mercado Pago
+services:
+  - type: web
+    name: documento
+    runtime: static
+    buildCommand: mkdir -p publico && cp -r index.html estilo.css sitio.js img publico/
+    staticPublishPath: publico
+
+  - type: web
+    name: documento-pagos
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node pagos/servidor.js
+    healthCheckPath: /salud
+    envVars:
+      - key: SITIO_URL # la dirección del sitio, sin barra al final
+        value: https://documento.onrender.com
+      - key: MP_ACCESS_TOKEN # se carga en Render, nunca en el código
+        sync: false
+      - key: PEDIDOS_CLAVE # para entrar a /pedidos
+        generateValue: true

@@ -226,7 +226,7 @@
           <button class="azul" id="ficha-shop" type="button" aria-expanded="false" aria-controls="checkout">shop</button><span id="ficha-precio"></span>
         </div>
 
-        <!-- Checkout: el pago todavía no está conectado (ver "checkout" en sitio.js) -->
+        <!-- Checkout: cobra con Mercado Pago (ver "checkout" en sitio.js y pagos/servidor.js) -->
         <form id="checkout" novalidate hidden>
           <label class="campo"><span>nombre</span><input name="nombre" type="text" autocomplete="name" required></label>
           <label class="campo"><span>mail</span><input name="mail" type="email" autocomplete="email" required></label>
@@ -245,7 +245,6 @@
           <fieldset class="campo">
             <legend>pago</legend>
             <label><input type="radio" name="pago" value="mercado pago" checked> mercado pago</label>
-            <label><input type="radio" name="pago" value="apple pay"> apple pay</label>
           </fieldset>
           <p class="campo"><span>total</span><span id="total"></span></p>
           <button class="azul" id="pagar">pagar con mercado pago</button>
