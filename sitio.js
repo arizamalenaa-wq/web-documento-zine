@@ -198,6 +198,9 @@ abrirEn(0);
 const work = document.getElementById('pagina-work');
 const vista = work.querySelector('.vista');
 
+const proporcion = foto => foto.getAttribute('width') / foto.getAttribute('height');
+for (const foto of work.querySelectorAll('.proyecto img')) foto.style.setProperty('--p', proporcion(foto));
+
 function abrirTrabajo(cual) {
   const proyectos = [...work.querySelectorAll('.proyecto')];
   const abierto = proyectos.find(p => p.id === 'work-' + cual);
@@ -217,7 +220,7 @@ for (const enlace of work.querySelectorAll('.tira-fotos a')) {
   const foto = enlace.querySelector('img');
   const ver = () => {
     vista.querySelector('img').src = foto.src;
-    vista.style.setProperty('--proporcion', foto.getAttribute('width') / foto.getAttribute('height'));
+    vista.style.setProperty('--p', proporcion(foto));
     poner(vista.querySelector('figcaption'), enlace.getAttribute('aria-label'));
     vista.classList.add('visible');
   };

@@ -237,12 +237,14 @@ a { color: inherit; text-decoration: none; }
 #aviso a { color: var(--azul); text-decoration: underline; text-underline-offset: .15em; }
 
 /* ---------- work ---------- */
-#pagina-work { position: relative; padding-top: 3.9vw; min-height: 100svh; font: 400 var(--t-menu)/1.35 var(--palo); }
-#pagina-work .datos dd { margin: 0; }
-.trabajos {
-  position: fixed; z-index: 3; left: var(--menu-x); top: calc(var(--menu-y) + var(--t-menu) * 6.75 + 1.45vw);
-  width: 8.9vw; min-width: 112px; font-size: max(10px, .85em); line-height: 1.25;
+#pagina-work {
+  position: relative; padding-top: 3.9vw; min-height: 100svh; font: 400 var(--t-menu)/1.35 var(--palo);
+  --t-lista: max(10px, var(--t-menu) * .85);
+  --lista-y: calc(var(--menu-y) + var(--t-menu) * 6.75 + 1.45vw);
+  --lista-fin: calc(var(--lista-y) + var(--t-lista) * 15 + 1vw); /* 12 renglones de lista: si se suman trabajos, subir el 15 (1.25 por renglón) */
 }
+#pagina-work .datos dd { margin: 0; }
+.trabajos { position: fixed; z-index: 3; left: var(--menu-x); top: var(--lista-y); width: 13.4em; font-size: var(--t-lista); line-height: 1.25; }
 .trabajos a { display: block; width: fit-content; }
 .trabajos :is(a:hover, [aria-current]) { text-decoration: underline; text-underline-offset: .2em; }
 .tira-fotos { width: 9.4vw; margin-left: var(--c5); }
@@ -250,29 +252,35 @@ a { color: inherit; text-decoration: none; }
 .tira-fotos:has(a:is(:hover, :focus-visible)) a { opacity: .15; }
 .tira-fotos a:is(:hover, :focus-visible) { opacity: 1; }
 
-/* la foto en grande siempre entra en la ventana: al lado de la lista o, si la ventana es alta, debajo */
+/* la foto en grande va debajo de la lista y siempre entra en la ventana. --p: proporción de cada foto (sitio.js) */
 .vista {
-  --arriba: var(--menu-y); --alto-vista: calc(100svh - var(--arriba) - 5em);
-  position: fixed; z-index: 1; left: var(--c2); top: var(--arriba); width: min(37.8vw, var(--alto-vista) * var(--proporcion, 1));
+  position: fixed; z-index: 1; left: var(--menu-x); top: var(--lista-fin);
+  width: min(37.8vw, (100svh - var(--lista-fin) - 4em) * var(--p, 1));
   opacity: 0; pointer-events: none; transition: opacity .3s;
 }
 .vista.visible { opacity: 1; }
-.vista img { aspect-ratio: var(--proporcion, 1); }
+.vista img { aspect-ratio: var(--p, 1); }
 .vista figcaption { margin-top: 1em; text-align: right; font-size: .85em; }
-@media (min-width: 821px) and (max-aspect-ratio: 118/100) {
-  .vista { --arriba: 32.4vw; left: var(--menu-x); }
-}
 
-/* un trabajo abierto: la lista pasa a la derecha */
+/* un trabajo abierto: entra entero en la pantalla. La portada arriba y tres fotos abajo, que se achican si falta alto */
 .abierto :is(.tira-fotos, .vista) { display: none; }
-.abierto .trabajos { left: var(--c6); top: min(46.5vw, 100svh - 15em); width: auto; }
-.proyecto { padding-top: 26.8vw; }
-.portada { display: flex; align-items: flex-end; margin-left: 14.5%; }
-.portada img { width: 31.7%; }
-.portada p { width: 27%; margin-left: 2.4%; font: 300 var(--t-intro)/1.46 var(--serifa); color: var(--lectura); }
-.mas { display: flex; align-items: flex-start; margin: 13vw 0 0 2.7%; }
-.mas img { width: 24.4%; }
-.mas img:first-child { width: 21.1%; margin-right: 15.1%; }
+#pagina-work.abierto { padding-top: 0; }
+.proyecto {
+  --u: clamp(.55vw, (100svh - var(--lista-fin) - 3vw) / 25.7, .92vw);
+  --fila: max(var(--lista-fin), min(62vw, 100svh - 3vw - 25.7 * var(--u)));
+  --portada-y: max(var(--menu-y), min(30.7vw, var(--fila) - 31.4vw));
+  --mas-x: calc(71vw - 47.8 * var(--u)); /* termina antes de la descripción */
+  position: relative; min-height: 100svh;
+}
+.proyecto > * { position: absolute; }
+.portada { left: max(14.5vw, var(--menu-x) + var(--t-lista) * 13.4 + 1vw); top: var(--portada-y); }
+.portada img { width: min(27.1vw, (var(--fila) - var(--portada-y) - 1.5vw) * var(--p, 1)); }
+.mas { left: 0; top: var(--fila); }
+.mas img { position: absolute; top: 0; left: 2.7vw; width: min(20.5 * var(--u), 25.7 * var(--u) * var(--p, 1)); }
+.mas img:nth-child(2) { left: var(--mas-x); width: min(23.7 * var(--u), 25.7 * var(--u) * var(--p, 1)); }
+.mas img:nth-child(3) { left: calc(var(--mas-x) + 23.7 * var(--u)); width: min(24.1 * var(--u), 25.7 * var(--u) * var(--p, 1)); }
+.descripcion { left: var(--c6); top: min(46.5vw, 100svh - 14em); width: 24vw; font: 300 var(--t-intro)/1.46 var(--serifa); color: var(--lectura); }
+@media (min-width: 821px) and (max-aspect-ratio: 118/100) { .proyecto { --u: 1vw; --mas-x: 37.9vw; } } /* ventana alta: igual al diseño */
 
 /* ---------- about ---------- */
 #pagina-about { position: relative; padding-top: calc(var(--datos-y) + 8.4vw); }
@@ -364,8 +372,8 @@ body[data-pagina="shop"] .pie p { position: static; margin-left: var(--c7); padd
   body[data-pagina="shop"] .pie p { margin-left: 0; padding-top: 64px; }
 
   /* work en el celular: no hay hover, las fotos van a pleno y grandes */
-  #pagina-work { padding: 54px 16px 0 var(--columna-x); }
-  .trabajos { left: var(--menu-x); top: var(--datos-y); width: 76px; min-width: 0; font-size: 10.5px; }
+  #pagina-work, #pagina-work.abierto { padding: 54px 16px 0 var(--columna-x); }
+  .trabajos { left: var(--menu-x); top: var(--datos-y); width: 76px; font-size: 10.5px; }
   .trabajos a { margin-bottom: .6em; }
   #pagina-work:not(.abierto) .datos { display: none; }
   .tira-fotos { width: 100%; margin: 0; }
@@ -374,11 +382,10 @@ body[data-pagina="shop"] .pie p { position: static; margin-left: var(--c7); padd
   .abierto .trabajos { position: static; width: auto; margin-top: 48px; font-size: 12px; }
   .abierto { display: flex; flex-direction: column; }
   .abierto .trabajos { order: 1; }
-  .proyecto { padding: 0; }
-  .portada { display: block; margin: 0; }
-  .portada img, .portada p, .mas img:nth-child(n) { width: 100%; margin: 0 0 14px; }
-  .portada p { margin-block: 22px 32px; }
-  .mas { display: block; margin: 0; }
+  .proyecto { min-height: 0; }
+  .proyecto > *, .mas img { position: static; }
+  .portada img, .mas img:nth-child(n), .descripcion { width: 100%; margin: 0 0 14px; }
+  .descripcion { margin-block: 22px 32px; }
 
   #pagina-about { padding: 54px 16px 0 var(--columna-x); }
   #pagina-about .datos { width: 82px; }
