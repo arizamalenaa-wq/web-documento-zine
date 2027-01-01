@@ -2,7 +2,7 @@ const paginas = ['home', 'shop', 'work', 'about', 'contact'];
 const gris = document.querySelector('.gris');
 const zine = document.querySelector('.zine');
 const partes = [...document.querySelectorAll('.zine [data-note]')];
-const fotos = [...document.querySelectorAll('.zine img:not([data-clara]), .proyecto img')];
+const fotos = [...document.querySelectorAll('.zine img:not([data-clara]), .proyecto img:not([data-clara])')];
 const entrevistas = document.querySelector('.entrevistas');
 const datos = document.querySelector('.datos');
 const datoTipo = document.getElementById('dato-tipo');
@@ -241,10 +241,10 @@ function abrirTrabajo(cual) {
   const proyectos = [...work.querySelectorAll('.proyecto')];
   const abierto = proyectos.find(p => p.id === 'work-' + cual);
   for (const p of proyectos) p.hidden = p !== abierto;
-  for (const [i, hoja] of abierto?.querySelectorAll('.paginas img').entries() ?? []) {
-    hoja.loading = 'eager'; // se cargan todas al abrir, así el click no espera
-    hoja.hidden = i > 0;
-  }
+  for (const grupo of abierto?.querySelectorAll('.pasa') ?? []) [...grupo.children].forEach((foto, i) => {
+    foto.loading = 'eager'; // se cargan todas al abrir, así el click no espera
+    foto.hidden = i > 0;
+  });
   work.classList.toggle('abierto', !!abierto);
   vista.classList.remove('visible');
   work.querySelector('.activa')?.classList.remove('activa');
@@ -257,11 +257,12 @@ function abrirTrabajo(cual) {
   document.getElementById('work-discipline').replaceChildren(...discipline.split(',').flatMap(d => [d.trim(), document.createElement('br')]));
 }
 
-for (const libro of work.querySelectorAll('.paginas')) libro.addEventListener('click', () => {
-  const hojas = [...libro.children];
-  const i = hojas.findIndex(hoja => !hoja.hidden);
-  hojas[i].hidden = true;
-  hojas[(i + 1) % hojas.length].hidden = false; // después de la última vuelve a la tapa
+// un click en la imagen pasa a la siguiente
+for (const grupo of work.querySelectorAll('.pasa')) grupo.addEventListener('click', () => {
+  const imagenes = [...grupo.children];
+  const i = imagenes.findIndex(imagen => !imagen.hidden);
+  imagenes[i].hidden = true;
+  imagenes[(i + 1) % imagenes.length].hidden = false; // después de la última vuelve a la primera
 });
 
 // pasar por la foto o por el nombre en la lista hace lo mismo

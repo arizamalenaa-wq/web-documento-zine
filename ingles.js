@@ -273,4 +273,22 @@ const INGLES = {
     "Looks: text about fittings and two photos held with paper clips",
   "Looks: una mujer con musculosa blanca y jean, y una fila de siluetas con distintos looks":
     "Looks: a woman in a white tank top and jeans, and a row of figures in different looks",
+  "Una mujer con auriculares y anteojos, sentada a una mesa de madera con un libro abierto y una notebook":
+    "A woman in headphones and glasses sitting at a wooden table with an open book and a laptop",
+  "Una mujer con buzo negro y jean, acostada boca abajo en un sillón blanco":
+    "A woman in a black hoodie and jeans lying face down on a white sofa",
+  "Una mujer con auriculares, cardigan beige y bermudas negras, apoyada en la baranda de una escalera blanca":
+    "A woman in headphones, a beige cardigan and black shorts, leaning on the railing of a white staircase",
+  "Una mujer con cardigan crema y pantalón negro, sentada en una escalera blanca, mira a cámara":
+    "A woman in a cream cardigan and black trousers, sitting on a white staircase, looks at the camera",
+  "Una mujer con cardigan negro y jean se inclina sobre la baranda de la escalera":
+    "A woman in a black cardigan and jeans leans over the stair railing",
+  "Una mujer de frente, con remera blanca de manga larga y pantalón negro":
+    "A woman facing forward in a white long-sleeved top and black trousers",
+  "Una mujer con campera bordó y pollera negra, de pie en una cocina de madera":
+    "A woman in a burgundy jacket and black skirt, standing in a wooden kitchen",
+  "Una mujer con campera bordó, pollera negra y botas, sentada en la mesada de la cocina":
+    "A woman in a burgundy jacket, black skirt and boots, sitting on the kitchen counter",
+  "Una notebook con la landing page de la colección: la campaña, el shop y los looks":
+    "A laptop showing the collection’s landing page: the campaign, the shop and the looks",
 };

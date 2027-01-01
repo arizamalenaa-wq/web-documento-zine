@@ -288,8 +288,18 @@ body[data-pagina="work"] .idioma { --idioma-y: calc(var(--menu-y) + var(--t-menu
 .mas img:nth-child(2) { left: var(--mas-x); width: min(23.7 * var(--u), 25.7 * var(--u) * var(--p, 1)); }
 .mas img:nth-child(3) { left: calc(var(--mas-x) + 23.7 * var(--u)); width: min(24.1 * var(--u), 25.7 * var(--u) * var(--p, 1)); }
 /* un libro para pasar las páginas, centrado. Si falta alto sube, y si no alcanza se achica */
-.paginas { --ancho: min(42vw, (100svh - var(--menu-y) - 3vw) * 1355 / 1063); left: calc(50vw - var(--ancho) / 2); top: min(32.4vw, 100svh - 3vw - var(--ancho) * 1063 / 1355); width: var(--ancho); padding: 0; border: 0; background: none; cursor: pointer; }
-.paginas img { display: block; width: 100%; }
+.paginas { --ancho: min(42vw, (100svh - var(--menu-y) - 3vw) * 1355 / 1063); left: calc(50vw - var(--ancho) / 2); top: min(32.4vw, 100svh - 3vw - var(--ancho) * 1063 / 1355); width: var(--ancho); }
+.pasa { padding: 0; border: 0; background: none; cursor: pointer; }
+/* haus collection: más larga que la pantalla. --sube acerca las fotos al menú para que al abrir se vean las cuatro */
+.haus {
+  --sube: max(0vw, min(66.3vw - 100svh, 45vw - var(--lista-fin) - .5vw));
+  min-height: calc(95vw - var(--sube));
+}
+.haus-mesa { left: 33.6vw; top: max(var(--menu-y), 20.3vw - var(--sube)); width: 26.65vw; }
+.haus-escalera { left: var(--menu-x); top: calc(45vw - var(--sube)); width: 19.5vw; }
+.haus-cardigan { left: 24.15vw; top: calc(45vw - var(--sube)); width: 14.6vw; }
+.haus-baranda { right: 0; top: max(var(--texto-y), 36vw - var(--sube)); width: 13.1vw; }
+.haus-web { left: 25.6vw; top: calc(72.1vw - var(--sube)); width: 29.7vw; }
 .descripcion { left: var(--c6); top: max(var(--texto-y), min(46vw, var(--fila) - var(--t-lista) * 10 - 1.2vw)); width: max(20vw, min(26em, 25.5vw)); font-size: var(--t-lista); line-height: 1.25; }
 
 /* ---------- about ---------- */
@@ -397,6 +407,7 @@ body[data-pagina="shop"] .pie p { position: static; margin-left: var(--c7); padd
   .proyecto > *, .mas img { position: static; }
   .portada { display: block; height: auto; }
   .paginas { width: 100%; margin-bottom: 28px; }
+  .haus > * { width: 100%; margin-bottom: 14px; }
   .portada img, .mas img:nth-child(n), .descripcion { width: 100%; margin: 0 0 14px; }
   .descripcion { margin-block: 18px 28px; font-size: 12px; line-height: 1.35; }
 
