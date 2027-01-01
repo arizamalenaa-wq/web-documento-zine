@@ -283,4 +283,26 @@ const INGLES = {
     "A woman in a black cardigan and jeans leans over the stair railing",
   "Una notebook con la landing page de la colección: la campaña, el shop y los looks":
     "A laptop showing the collection’s landing page: the campaign, the shop and the looks",
+  "Piernas de una mujer con falda gris y ojotas blancas sobre un piso de madera":
+    "A woman’s legs in a grey skirt and white flip-flops on a wooden floor",
+  "Una mujer con remera y pantalón blancos pasa por encima de una baranda blanca":
+    "A woman in a white T-shirt and trousers climbs over a white railing",
+  "Una mujer con musculosa blanca y falda gris, sentada en el piso de madera, mira por encima del hombro":
+    "A woman in a white tank top and grey skirt, sitting on a wooden floor, looks over her shoulder",
+  "Retrato en blanco y negro de una mujer sonriente con remera blanca, de la boca a la cintura":
+    "Black and white portrait of a smiling woman in a white T-shirt, from mouth to waist",
+  "Detalle de una tela blanca":
+    "Detail of a white fabric",
+  "Una mujer con camiseta y pantalón blancos, sentada contra una pared de madera":
+    "A woman in a white top and trousers sitting against a wooden wall",
+  "Detalle de una mujer con piloto beige":
+    "Detail of a woman in a beige trench coat",
+  "Una mujer con anteojos de sol claros y remera blanca lleva una campera gris en el brazo":
+    "A woman in pale sunglasses and a white T-shirt carries a grey jacket on her arm",
+  "Una mujer con musculosa roja, agachada junto a una notebook en un escalón de madera":
+    "A woman in a red tank top crouching beside a laptop on a wooden step",
+  "dirección de arte y estilismo de la campaña en movimiento drop 2, pensada para capturar la imperfección y el instante.":
+    "art direction and styling for the in movement drop 2 campaign, conceived to capture imperfection and the instant.",
+  "gráficas para web y redes sociales.":
+    "graphics for web and social media.",
 };
