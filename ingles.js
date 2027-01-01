@@ -149,10 +149,10 @@ const INGLES = {
     "the value of what happens",
   "no todo tiene que llegar a alguna parte":
     "not everything has to get somewhere",
-  "Una mujer descalza, de negro, pasa una aspiradora roja sobre las lomas de un desierto":
-    "A barefoot woman in black runs a red vacuum cleaner over the hills of a desert",
-  "Tela blanca tendida entre las ramas de un árbol":
-    "White fabric stretched between the branches of a tree",
+  "Un par de zapatos de punta cuadrada color crema, con cordones, vistos desde arriba":
+    "A pair of cream square-toed shoes with laces, seen from above",
+  "Un auto cubierto con una lona, estacionado junto a una casa tapada por plantas":
+    "A car under a cover, parked beside a house overgrown with plants",
   "Construida":
     "Constructed",
   "construida":
@@ -163,12 +163,12 @@ const INGLES = {
     "Next page",
   "moda y política":
     "fashion and politics",
-  "Pies con medias blancas y, al lado, un par de botas negras vacías sobre el asfalto":
-    "Feet in white socks and, beside them, a pair of empty black boots on the asphalt",
+  "Retrato de perfil en blanco y negro: una mujer levanta la mano, encendida por la luz":
+    "Black and white portrait in profile: a woman raises her hand, lit up by the light",
   "Grabado antiguo de una mujer con sombrero, capa y pantalón":
     "Old engraving of a woman in a hat, cape and trousers",
-  "Una mujer de traje negro camina junto a dos sillas de cuero y una mesa baja":
-    "A woman in a black suit walks past two leather chairs and a low table",
+  "Dos mujeres de pantalón oscuro y tacos, sentadas en una baranda junto a un cruce peatonal":
+    "Two women in dark trousers and heels, sitting on a railing by a pedestrian crossing",
   "Entrevistas":
     "Interviews",
   "Una mujer apoyada en un carro azul revisa una cámara en un estudio luminoso":
@@ -177,16 +177,16 @@ const INGLES = {
     "Next interview",
   "Una mujer de espaldas se acomoda el pelo":
     "A woman seen from behind fixes her hair",
-  "Cardigan rojo, remera blanca y falda gris":
-    "Red cardigan, white top and gray skirt",
+  "Una mujer con musculosa negra y jean, sentada en el piso contra una pared blanca":
+    "A woman in a black tank top and jeans, sitting on the floor against a white wall",
   "Una mujer vestida de blanco, en cuclillas contra una pared, mira a cámara":
     "A woman dressed in white, crouching against a wall, looks at the camera",
   "Entrevista anterior":
     "Previous interview",
   "infórmate":
     "get informed",
-  "Escritorio con libros de arte abiertos, dibujos, un teclado y una pantalla":
-    "Desk with open art books, drawings, a keyboard and a screen",
+  "Una persona agachada en el piso trabaja entre papeles, libros, lápices y un teléfono":
+    "A person crouching on the floor works among papers, books, pencils and a telephone",
   "01 vivimos por el medio":
     "01 we live for the middle",
   "La zine 01 de documento, con costura a la vista y tapa impresa en gris":
