@@ -197,20 +197,6 @@ const INGLES = {
     "documento’s 2027 calendar: the twelve months, each with a drawing of a green and black shoe",
   "Trabajos":
     "Projects",
-  "Bolso de cuero negro abierto, con una cámara y papeles adentro":
-    "Open black leather bag with a camera and papers inside",
-  "Dos tazas vistas desde arriba, con un saquito de té cada una":
-    "Two cups seen from above, each with a tea bag",
-  "Una mujer con anteojos negros y camisa blanca se saca una foto":
-    "A woman in dark glasses and a white shirt takes a photo of herself",
-  "Una tostada con manteca":
-    "A slice of toast with butter",
-  "Una persona sentada en el piso junto a un bolso negro":
-    "A person sitting on the ground next to a black bag",
-  "Un ventilador frente a una cama, visto desde la ventana":
-    "A fan in front of a bed, seen from the window",
-  "Revista abierta con dos fotos de mujeres de espaldas":
-    "Open magazine with two photos of women from behind",
   "Plato ovalado con flores azules, usado, con dos tenedores y dos cuchillos encima":
     "Oval plate with blue flowers, used, with two forks and two knives on top",
   "Sello de documento, multidisciplinar":
@@ -247,4 +233,22 @@ const INGLES = {
     "your payment is pending. mercado pago will let you know when it goes through.",
   "el pago no se completó. podés probar de nuevo.":
     "the payment was not completed. you can try again.",
+  "Identidad de andba: andba studio, 2025, Buenos Aires, sobre un papel con sombras de hojas":
+    "andba identity: andba studio, 2025, Buenos Aires, on paper with leaf shadows",
+  "Libro abierto de andba con un texto, retratos de cinco modelos y 2024 impreso en grande":
+    "Open andba book with a text, portraits of five models and 2024 printed large",
+  "Una mujer de perfil con piloto beige y una bolsa azul junto a una pared de ladrillos de vidrio":
+    "A woman in profile in a beige trench coat with a blue bag, next to a glass block wall",
+  "Una mujer sentada con remera blanca de andba busca algo en una cartera de piel sintética":
+    "A seated woman in a white andba t-shirt looks for something in a faux fur bag",
+  "Una mujer recostada en un sillón blanco con jean oscuro y zapatillas blancas":
+    "A woman lying on a white sofa in dark jeans and white sneakers",
+  "Piernas con pollera negra y zapato de cuero negro, vistas desde arriba":
+    "Legs in a black skirt and a black leather shoe, seen from above",
+  "La zine 01 de documento abierta: contratapa roja y tapa impresa en blanco y negro":
+    "documento’s zine 01 opened flat: red back cover and front cover printed in black and white",
+  "Tapa de la revista dema, edición 01: una mano detrás de un vidrio esmerilado":
+    "Cover of dema magazine, issue 01: a hand behind frosted glass",
+  "Telas claras colgadas del techo en un galpón con luz de sol":
+    "Light fabrics hanging from the ceiling of a sunlit warehouse",
 };
