@@ -243,6 +243,7 @@ function abrirTrabajo(cual) {
   for (const p of proyectos) p.hidden = p !== abierto;
   work.classList.toggle('abierto', !!abierto);
   vista.classList.remove('visible');
+  work.querySelector('.activa')?.classList.remove('activa');
   for (const enlace of work.querySelectorAll('.trabajos a')) {
     if (abierto && enlace.hash === '#work/' + cual) enlace.setAttribute('aria-current', 'page');
     else enlace.removeAttribute('aria-current');
@@ -252,15 +253,18 @@ function abrirTrabajo(cual) {
   document.getElementById('work-discipline').replaceChildren(...discipline.split(',').flatMap(d => [d.trim(), document.createElement('br')]));
 }
 
-for (const enlace of work.querySelectorAll('.tira-fotos a')) {
-  const foto = enlace.querySelector('img');
+// pasar por la foto o por el nombre en la lista hace lo mismo
+for (const enlace of work.querySelectorAll('.tira-fotos a, .trabajos a')) {
+  const miniatura = work.querySelector(`.tira-fotos a[href="${enlace.hash}"]`);
+  const foto = miniatura.querySelector('img');
   const ver = () => {
     vista.querySelector('img').src = foto.src;
     vista.style.setProperty('--p', proporcion(foto));
-    poner(vista.querySelector('figcaption'), enlace.getAttribute('aria-label'));
+    poner(vista.querySelector('figcaption'), miniatura.getAttribute('aria-label'));
     vista.classList.add('visible');
+    miniatura.classList.add('activa');
   };
-  const ocultar = () => vista.classList.remove('visible');
+  const ocultar = () => { vista.classList.remove('visible'); miniatura.classList.remove('activa'); };
   enlace.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') ver(); });
   enlace.addEventListener('pointerleave', ocultar);
   enlace.addEventListener('focus', () => { if (enlace.matches(':focus-visible')) ver(); });

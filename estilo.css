@@ -253,8 +253,8 @@ body[data-pagina="work"] .idioma { --idioma-y: calc(var(--menu-y) + var(--t-menu
 .trabajos a { display: block; width: fit-content; }
 .tira-fotos { width: 10.8vw; margin-left: var(--c5); }
 .tira-fotos a { display: block; width: calc(var(--ancho) / 144 * 100%); margin-bottom: 1.5vw; opacity: .3; transition: opacity .3s; }
-.tira-fotos:has(a:is(:hover, :focus-visible)) a { opacity: .15; }
-.tira-fotos a:is(:hover, :focus-visible) { opacity: 1; }
+.tira-fotos:has(.activa) a { opacity: .15; }
+.tira-fotos .activa.activa { opacity: 1; } /* la del trabajo que se está viendo en grande (sitio.js) */
 
 /* la foto en grande va debajo de la lista y siempre entra en la ventana. --p: proporción de cada foto (sitio.js) */
 .vista {
@@ -384,7 +384,7 @@ body[data-pagina="shop"] .pie p { position: static; margin-left: var(--c7); padd
   .trabajos a { margin-bottom: .6em; }
   #pagina-work:not(.abierto) .datos { display: none; }
   .tira-fotos { width: 100%; margin: 0; }
-  .tira-fotos a, .tira-fotos:has(a:is(:hover, :focus-visible)) a { width: 100%; margin-bottom: 14px; opacity: 1; }
+  .tira-fotos a, .tira-fotos:has(.activa) a { width: 100%; margin-bottom: 14px; opacity: 1; }
   .vista { display: none; }
   .abierto .trabajos { position: static; width: auto; margin-top: 48px; font-size: 12px; }
   .abierto { display: flex; flex-direction: column; }
