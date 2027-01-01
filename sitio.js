@@ -241,6 +241,10 @@ function abrirTrabajo(cual) {
   const proyectos = [...work.querySelectorAll('.proyecto')];
   const abierto = proyectos.find(p => p.id === 'work-' + cual);
   for (const p of proyectos) p.hidden = p !== abierto;
+  for (const [i, hoja] of abierto?.querySelectorAll('.paginas img').entries() ?? []) {
+    hoja.loading = 'eager'; // se cargan todas al abrir, así el click no espera
+    hoja.hidden = i > 0;
+  }
   work.classList.toggle('abierto', !!abierto);
   vista.classList.remove('visible');
   work.querySelector('.activa')?.classList.remove('activa');
@@ -252,6 +256,13 @@ function abrirTrabajo(cual) {
   for (const [dato, texto] of Object.entries({ project: nombre, client, date })) poner(document.getElementById('work-' + dato), texto);
   document.getElementById('work-discipline').replaceChildren(...discipline.split(',').flatMap(d => [d.trim(), document.createElement('br')]));
 }
+
+for (const libro of work.querySelectorAll('.paginas')) libro.addEventListener('click', () => {
+  const hojas = [...libro.children];
+  const i = hojas.findIndex(hoja => !hoja.hidden);
+  hojas[i].hidden = true;
+  hojas[(i + 1) % hojas.length].hidden = false; // después de la última vuelve a la tapa
+});
 
 // pasar por la foto o por el nombre en la lista hace lo mismo
 for (const enlace of work.querySelectorAll('.tira-fotos a, .trabajos a')) {

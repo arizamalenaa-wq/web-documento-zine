@@ -251,4 +251,26 @@ const INGLES = {
     "Cover of dema magazine, issue 01: a hand behind frosted glass",
   "Telas claras colgadas del techo en un galpón con luz de sol":
     "Light fabrics hanging from the ceiling of a sunlit warehouse",
+  "Libro andba archive abierto: contratapa con código de barras y tapa con una tira de fotos":
+    "andba archive book opened flat: back cover with a barcode and front cover with a strip of photos",
+  "Página de créditos: andba studio, 2025 image archive, Buenos Aires, Argentina, with love":
+    "Credits page: andba studio, 2025 image archive, Buenos Aires, Argentina, with love",
+  "Una letra A y el índice sobre una foto de dos caballos blancos":
+    "A letter A and the index over a photo of two white horses",
+  "About us: una mujer recostada en el piso con jean y musculosa blanca, a doble página":
+    "About us: a woman lying on the floor in jeans and a white tank top, across two pages",
+  "About us: texto sobre los comienzos de la marca y un look de cardigan negro y pantalón gris":
+    "About us: text about the beginnings of the brand and a look with a black cardigan and gray trousers",
+  "Quiénes somos: texto sobre la marca y una página en degradé gris":
+    "Who we are: text about the brand and a page with a gray gradient",
+  "Shootings: texto sobre las producciones, retratos de cinco modelos y 2024 impreso en grande":
+    "Shootings: text about the productions, portraits of five models and 2024 printed large",
+  "Shootings: un look, dos caballos corriendo y el estudio con la ropa de la producción":
+    "Shootings: a look, two horses running and the studio with the clothes for the shoot",
+  "Contenido: dos fotos de una mujer en una calle de París y un texto sobre el presente de andba":
+    "Content: two photos of a woman on a street in Paris and a text about andba today",
+  "Looks: texto sobre el fitting y dos fotos sujetas con clips":
+    "Looks: text about fittings and two photos held with paper clips",
+  "Looks: una mujer con musculosa blanca y jean, y una fila de siluetas con distintos looks":
+    "Looks: a woman in a white tank top and jeans, and a row of figures in different looks",
 };
