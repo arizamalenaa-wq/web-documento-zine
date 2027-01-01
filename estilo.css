@@ -46,9 +46,11 @@ a { color: inherit; text-decoration: none; }
 [hidden] { display: none !important; }
 
 /* ---------- fijos: menú, documento y datos ---------- */
-.menu, .marca, .datos { position: fixed; z-index: 3; font: 400 var(--t-menu)/1.35 var(--palo); }
+.menu, .idioma, .marca, .datos { position: fixed; z-index: 3; font: 400 var(--t-menu)/1.35 var(--palo); }
 .menu { left: var(--menu-x); top: var(--menu-y); }
 .menu a { display: block; }
+.idioma { --idioma-y: calc(var(--menu-y) + 10.37vw); left: var(--menu-x); top: var(--idioma-y); padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; cursor: pointer; }
+body[data-pagina="work"] .idioma { --idioma-y: calc(var(--menu-y) + var(--t-menu) * 6.75 + .7vw); } /* entre el menú y la lista */
 .marca { left: var(--c7); top: var(--menu-y); }
 /* el logo va como máscara: así toma el color del texto y pasa a blanco sobre las fotos */
 .marca span {
@@ -240,7 +242,7 @@ a { color: inherit; text-decoration: none; }
 #pagina-work {
   position: relative; padding-top: 3.9vw; min-height: 100svh; font: 400 var(--t-menu)/1.35 var(--palo);
   --t-lista: max(10px, var(--t-menu) * .85);
-  --lista-y: calc(var(--menu-y) + var(--t-menu) * 6.75 + 1.45vw);
+  --lista-y: calc(var(--menu-y) + var(--t-menu) * 8.3 + 2vw);
   --lista-fin: calc(var(--lista-y) + var(--t-lista) * 15 + 1vw); /* 12 renglones de lista: si se suman trabajos, subir el 15 (1.25 por renglón) */
 }
 #pagina-work .datos dd { margin: 0; }
@@ -316,6 +318,7 @@ body[data-pagina="shop"] .pie p { position: static; margin-left: var(--c7); padd
     --celeste: #84a0a7;
   }
   .menu a { line-height: 30px; }
+  .idioma, body[data-pagina="work"] .idioma { --idioma-y: calc(var(--menu-y) + 150px); line-height: 26px; }
   .marca { left: 16px; top: 22px; line-height: 24px; }
   .datos, .datos.detras { display: block; z-index: 1; left: var(--menu-x); right: auto; width: 76px; font-size: 10.5px; }
   #dato-note { max-width: none; }

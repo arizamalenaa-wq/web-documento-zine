@@ -3,7 +3,7 @@ services:
   - type: web
     name: documento
     runtime: static
-    buildCommand: mkdir -p publico && cp -r index.html estilo.css sitio.js img publico/
+    buildCommand: mkdir -p publico && cp -r index.html *.css *.js img publico/
     staticPublishPath: publico
 
   - type: web

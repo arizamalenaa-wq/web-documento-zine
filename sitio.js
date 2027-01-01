@@ -9,12 +9,47 @@ const datoTipo = document.getElementById('dato-tipo');
 const datoSection = document.getElementById('dato-section');
 const datoNote = document.getElementById('dato-note');
 const marca = document.querySelector('.marca');
-const textosFijos = document.querySelectorAll('.marca, .datos dt, .datos dd, .menu a, .trabajos a');
+const textosFijos = document.querySelectorAll('.marca, .datos dt, .datos dd, .menu a, .idioma, .trabajos a');
 
 const movimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 const RECORRIDO = .85, DEMORA = .35; // en altos del gris, igual que --recorrido y --demora en estilo.css
 const sinAnimacionPorScroll = !CSS.supports('animation-timeline: scroll()');
 let actual = null;
+
+/* ---------- idioma ----------
+   el español está en index.html y el inglés en ingles.js. El menú no se traduce */
+let idioma = 'es';
+try { idioma = localStorage.getItem('idioma') === 'en' ? 'en' : 'es'; } catch {}
+const botonIdioma = document.querySelector('.idioma');
+const t = texto => (idioma === 'en' && typeof INGLES !== 'undefined' && INGLES[texto]) || texto;
+const normal = texto => texto.replace(/\s+/g, ' ').trim();
+
+// cada texto e imagen guarda su versión en español, para poder volver
+const textos = [];
+const recorrido = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (recorrido.nextNode()) {
+  const nodo = recorrido.currentNode;
+  if (normal(nodo.data) && !nodo.parentElement.closest('.menu, .idioma, .marca, script')) textos.push([nodo, nodo.data]);
+}
+const atributos = [...document.querySelectorAll('main [alt], main [aria-label], footer [alt]')]
+  .flatMap(e => ['alt', 'aria-label'].filter(a => e.getAttribute(a)).map(a => [e, a, e.getAttribute(a)]));
+
+function traducir() {
+  document.documentElement.lang = idioma;
+  for (const [nodo, original] of textos) nodo.data = original.replace(/\S[^]*\S|\S/, parte => t(normal(parte)));
+  for (const [elemento, atributo, original] of atributos) elemento.setAttribute(atributo, t(original));
+  botonIdioma.textContent = idioma === 'es' ? 'english' : 'español';
+  botonIdioma.lang = idioma === 'es' ? 'en' : 'es';
+}
+botonIdioma.addEventListener('click', () => {
+  idioma = idioma === 'es' ? 'en' : 'es';
+  try { localStorage.setItem('idioma', idioma); } catch {}
+  traducir();
+  abrirLomo(lomoAbierto());
+  poner(aviso, '');
+  actualizar();
+});
+traducir();
 
 /* ---------- páginas ----------
    home y zine son la misma: "zine" sube el gris y "documento" lo vuelve a bajar */
@@ -59,7 +94,8 @@ function actualizarDatos() {
   poner(datoTipo, enEntrevista ? 'interview' : 'note');
   poner(datoNote, nombre);
 }
-function poner(elemento, texto) {
+function poner(elemento, original) {
+  const texto = t(original);
   if (elemento.textContent !== texto) elemento.textContent = texto;
 }
 
@@ -267,7 +303,7 @@ function abrirLomo(abierto) {
   poner(ficha('nombre'), nombre);
   poner(ficha('precio'), precio);
   verEnvio();
-  poner(document.getElementById('total'), abierto ? (precio || 'precio a confirmar') + envioElegido() : '');
+  poner(document.getElementById('total'), abierto ? t(precio || 'precio a confirmar') + t(envioElegido()) : '');
 }
 function verEnvio() {
   document.getElementById('formato').hidden = !formato();
@@ -326,7 +362,7 @@ checkout.addEventListener('submit', async e => {
   const faltan = campos.filter(campo => !campo.disabled && !campo.checkValidity());
   for (const campo of campos) campo.setAttribute('aria-invalid', faltan.includes(campo));
   if (faltan.length) {
-    poner(aviso, 'revisá: ' + faltan.map(campo => campo.name).join(', '));
+    poner(aviso, t('revisá: ') + faltan.map(campo => t(campo.name)).join(', '));
     faltan[0].focus();
     return;
   }
@@ -353,13 +389,13 @@ checkout.addEventListener('submit', async e => {
 function pedirPorMail() {
   const { tipo, nombre, precio } = (lomoAbierto() || lomos[0]).dataset;
   if (!/[1-9]/.test(precio)) return poner(aviso, 'este producto todavía no está a la venta');
-  const lineas = [`producto: ${tipo} ${nombre}`.trim(), `total: ${document.getElementById('total').textContent}`];
+  const lineas = [`producto: ${tipo} ${nombre}`.trim(), `total: ${precio}${envioElegido()}`];
   for (const campo of checkout.querySelectorAll('.campo input:not([type="radio"]):enabled')) lineas.push(`${campo.name}: ${campo.value.trim()}`);
   lineas.push(`envío: ${formato() || (checkout.envio.value === 'retiro' ? 'retiro en persona' : 'a domicilio')}`, 'pago: transferencia');
   const enlace = document.createElement('a');
   enlace.href = `mailto:arizamalenaa@gmail.com?subject=${encodeURIComponent('pedido ' + tipo)}&body=${encodeURIComponent(lineas.join('\r\n'))}`;
-  enlace.textContent = 'mandanos tu pedido por mail';
-  aviso.replaceChildren(enlace, ' y te respondemos con los datos para transferir.');
+  enlace.textContent = t('mandanos tu pedido por mail');
+  aviso.replaceChildren(enlace, t(' y te respondemos con los datos para transferir.'));
   aviso.scrollIntoView({ block: 'nearest' });
 }
 addEventListener('pageshow', e => { if (e.persisted) { document.getElementById('pagar').disabled = false; poner(aviso, ''); } });
